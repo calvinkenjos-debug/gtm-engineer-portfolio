@@ -7,7 +7,6 @@ import { siteConfig } from "@/lib/site-config";
 const sectionLinks = [
   { href: "/#services", label: "Services" },
   { href: "/#systems", label: "Systems" },
-  { href: "/#proof", label: "Proof" },
   { href: "/#process", label: "Process" },
   { href: "/#faq", label: "FAQ" },
 ];
@@ -16,6 +15,7 @@ const sectionLinks = [
 // links (divider + pill style) instead of blending in as another "#" tab.
 const pageLinks = [
   { href: "/grid-room", label: "Grid Room" },
+  { href: "/tools", label: "Tools" },
   { href: "/digital-products", label: "Digital Products" },
 ];
 
@@ -68,7 +68,8 @@ export function Nav() {
         <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="flex items-center justify-center text-ink lg:hidden"
+          aria-expanded={open}
+          className="-mr-2.5 flex size-11 items-center justify-center rounded-button text-ink lg:hidden"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X size={22} weight="regular" /> : <List size={22} weight="regular" />}
@@ -83,7 +84,7 @@ export function Nav() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="text-sm text-ink-secondary"
+                className="flex h-10 items-center text-sm text-ink-secondary"
               >
                 {link.label}
               </a>

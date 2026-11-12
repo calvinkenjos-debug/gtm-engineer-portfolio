@@ -1,0 +1,27 @@
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 73.2 57.7" style="enable-background:new 0 0 73.2 57.7;" xml:space="preserve">
+ <style type="text/css">
+  .st0{fill-rule:evenodd;clip-rule:evenodd;fill:#C53FDF;}
+	.st1{fill-rule:evenodd;clip-rule:evenodd;fill:#1C1C51;}
+	.st2{fill:#C53FDF;}
+ </style>
+ <metadata>
+  
+   
+   
+   
+   
+  
+ </metadata>
+ <g>
+  <path class="st0" d="M14.7,28.8L0,57.7V0h14.7V28.8z">
+  </path>
+  <path class="st1" d="M14.7,57.7H0L29.3,0v28.8L14.7,57.7z">
+  </path>
+  <path class="st0" d="M43.9,28.8L29.3,57.7V0h14.6V28.8z">
+  </path>
+  <path class="st1" d="M43.9,57.7H29.3L58.6,0v28.8L43.9,57.7z">
+  </path>
+  <path class="st2" d="M73.2,0H58.6v57.6h14.6V0z">
+  </path>
+ </g>
+</svg>

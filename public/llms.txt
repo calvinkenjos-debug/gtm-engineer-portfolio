@@ -1,26 +1,37 @@
-# [Your Name]
+# Joseph Kenston Calvin, GTM systems engineer
 
-> Fractional GTM engineer providing GTM audits, consulting, freelance execution, and
-> fractional embedded engineering for early-stage B2B companies. Replace this file's
-> placeholders once site copy is finalized.
+> Hands-on GTM systems engineering for lean B2B teams whose data, routing and revenue
+> workflows have become hard to trust or operate. Work covers enrichment, qualification,
+> routing, human review steps, CRM data integrity and the handoff to sales.
 
 ## Services
-- Audit: a prioritized teardown of an existing GTM stack, funnel, and CRM, ranked by revenue impact.
-- Consulting: GTM architecture, process design, and system reviews.
-- Freelance execution: hands-on build of routing, enrichment, automation, and reporting.
-- Fractional GTM engineering: ongoing embedded execution without a full-time hire.
+- Audit: a prioritized teardown of an existing GTM stack, funnel and CRM, with a ranked fix list.
+- Consulting: GTM architecture, process design and system reviews before budget or headcount is committed.
+- Freelance execution: hands-on build of routing, enrichment, lifecycle automation and reporting.
+- Fractional GTM engineering: ongoing embedded ownership of the system without a full-time hire.
 
 ## Who this is for
-Early-stage B2B companies, typically seed through Series B, with a founder or small GTM
-team that has outgrown manual processes but has not yet built or hired a dedicated
-RevOps function.
+Founders, first GTM hires and lean RevOps teams at seed to Series B B2B SaaS, AI and
+technical-services companies that have outgrown manual GTM processes but have not built
+a dedicated RevOps function.
 
-## Tools worked in
-HubSpot, Salesforce, Attio, Clay, Apollo, ZoomInfo, Clearbit, Hunter, Smartlead,
-Instantly, Outreach, Salesloft, HeyReach, n8n, Make, Zapier, Workato, LinkedIn Sales
-Navigator, RB2B, Crunchbase, Bombora, Claude, OpenAI, Cursor, BigQuery, Snowflake,
-Databricks, Segment.
+## How the systems are built
+- Logic first: data contracts, enrichment rules, and separate fit, intent, confidence and
+  priority scores, then the tools.
+- People decide the consequential calls: ambiguous, ownership-sensitive or
+  compliance-sensitive records stop for human review.
+- Works in HubSpot, Salesforce or Attio, with enrichment and automation tools such as
+  Clay, Apollo, ZoomInfo, n8n, Make and Zapier.
+
+## Tool directory
+/tools lists 136 GTM and RevOps tools in 19 categories, sorted by the job each does, with
+selection criteria, sources and a last-reviewed date. Listings are editorial: no
+sponsored placements and no affiliate links.
+
+Editorial reviews (fit, trade-offs, native CRM compatibility, data notes, pricing link):
+/tools/hubspot, /tools/attio, /tools/clay, /tools/bitscale, /tools/blitzapi, /tools/treg,
+/tools/n8n, /tools/smartlead, /tools/heyreach
 
 ## Contact
-- Email: hello@example.com (placeholder)
-- Book a call: https://cal.com/your-handle/gtm-audit (placeholder)
+- Book an audit: https://cal.com/joseph-calvin-pzdzk2
+- LinkedIn: https://www.linkedin.com/in/kenstoncalvin

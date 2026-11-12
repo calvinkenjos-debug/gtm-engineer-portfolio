@@ -106,5 +106,413 @@
   "supabase": {
     "mark": "/logos/mark/supabase.png",
     "wordmark": "/logos/wordmark/supabase.svg"
+  },
+  "pipedrive": {
+    "mark": "/logos/mark/pipedrive.svg",
+    "wordmark": "/logos/wordmark/pipedrive.svg"
+  },
+  "folk": {
+    "mark": "/logos/mark/folk.svg",
+    "wordmark": "/logos/wordmark/folk.svg"
+  },
+  "close": {
+    "mark": "/logos/mark/close.png",
+    "wordmark": "/logos/wordmark/close.svg"
+  },
+  "bitscale": {
+    "mark": "/logos/mark/bitscale.jpg"
+  },
+  "cognism": {
+    "mark": "/logos/mark/cognism.svg",
+    "wordmark": "/logos/wordmark/cognism.svg"
+  },
+  "lusha": {
+    "mark": "/logos/mark/lusha.svg",
+    "wordmark": "/logos/wordmark/lusha.svg"
+  },
+  "leadiq": {
+    "mark": "/logos/mark/leadiq.svg",
+    "wordmark": "/logos/wordmark/leadiq.svg"
+  },
+  "peopledatalabs": {
+    "mark": "/logos/mark/peopledatalabs.svg",
+    "wordmark": "/logos/wordmark/peopledatalabs.svg"
+  },
+  "crustdata": {
+    "mark": "/logos/mark/crustdata.jpg",
+    "wordmark": "/logos/wordmark/crustdata.png"
+  },
+  "oceanio": {
+    "mark": "/logos/mark/oceanio.svg",
+    "wordmark": "/logos/wordmark/oceanio.svg"
+  },
+  "prospeo": {
+    "wordmark": "/logos/wordmark/prospeo.png"
+  },
+  "fullenrich": {
+    "mark": "/logos/mark/fullenrich.png"
+  },
+  "findymail": {
+    "mark": "/logos/mark/findymail.png",
+    "wordmark": "/logos/wordmark/findymail.svg"
+  },
+  "dropcontact": {
+    "mark": "/logos/mark/dropcontact.jpg",
+    "wordmark": "/logos/wordmark/dropcontact.svg"
+  },
+  "contactout": {
+    "mark": "/logos/mark/contactout.jpg",
+    "wordmark": "/logos/wordmark/contactout.png"
+  },
+  "6sense": {
+    "mark": "/logos/mark/6sense.svg",
+    "wordmark": "/logos/wordmark/6sense.svg"
+  },
+  "demandbase": {
+    "mark": "/logos/mark/demandbase.svg",
+    "wordmark": "/logos/wordmark/demandbase.svg"
+  },
+  "commonroom": {
+    "mark": "/logos/mark/commonroom.png",
+    "wordmark": "/logos/wordmark/commonroom.png"
+  },
+  "warmly": {
+    "mark": "/logos/mark/warmly.jpg",
+    "wordmark": "/logos/wordmark/warmly.png"
+  },
+  "koala": {
+    "mark": "/logos/mark/koala.png",
+    "wordmark": "/logos/wordmark/koala.svg"
+  },
+  "trigify": {
+    "mark": "/logos/mark/trigify.png",
+    "wordmark": "/logos/wordmark/trigify.png"
+  },
+  "unify": {
+    "mark": "/logos/mark/unify.svg",
+    "wordmark": "/logos/wordmark/unify.svg"
+  },
+  "g2": {
+    "mark": "/logos/mark/g2.jpg",
+    "wordmark": "/logos/wordmark/g2.svg"
+  },
+  "lemlist": {
+    "mark": "/logos/mark/lemlist.svg",
+    "wordmark": "/logos/wordmark/lemlist.svg"
+  },
+  "replyio": {
+    "mark": "/logos/mark/replyio.svg",
+    "wordmark": "/logos/wordmark/replyio.svg"
+  },
+  "mailshake": {
+    "mark": "/logos/mark/mailshake.jpg",
+    "wordmark": "/logos/wordmark/mailshake.png"
+  },
+  "woodpecker": {
+    "mark": "/logos/mark/woodpecker.png",
+    "wordmark": "/logos/wordmark/woodpecker.svg"
+  },
+  "mailforge": {
+    "mark": "/logos/mark/mailforge.jpg",
+    "wordmark": "/logos/wordmark/mailforge.png"
+  },
+  "maildoso": {
+    "mark": "/logos/mark/maildoso.jpg",
+    "wordmark": "/logos/wordmark/maildoso.png"
+  },
+  "mailreach": {
+    "mark": "/logos/mark/mailreach.jpg",
+    "wordmark": "/logos/wordmark/mailreach.svg"
+  },
+  "warmupinbox": {
+    "mark": "/logos/mark/warmupinbox.jpg",
+    "wordmark": "/logos/wordmark/warmupinbox.png"
+  },
+  "zerobounce": {
+    "mark": "/logos/mark/zerobounce.jpg",
+    "wordmark": "/logos/wordmark/zerobounce.png"
+  },
+  "neverbounce": {
+    "mark": "/logos/mark/neverbounce.jpg",
+    "wordmark": "/logos/wordmark/neverbounce.svg"
+  },
+  "millionverifier": {
+    "mark": "/logos/mark/millionverifier.jpg",
+    "wordmark": "/logos/wordmark/millionverifier.svg"
+  },
+  "mxtoolbox": {
+    "mark": "/logos/mark/mxtoolbox.png",
+    "wordmark": "/logos/wordmark/mxtoolbox.png"
+  },
+  "expandi": {
+    "mark": "/logos/mark/expandi.jpg",
+    "wordmark": "/logos/wordmark/expandi.svg"
+  },
+  "dripify": {
+    "wordmark": "/logos/wordmark/dripify.svg"
+  },
+  "lagrowthmachine": {
+    "mark": "/logos/mark/lagrowthmachine.png"
+  },
+  "linkedhelper": {
+    "mark": "/logos/mark/linkedhelper.jpg",
+    "wordmark": "/logos/wordmark/linkedhelper.svg"
+  },
+  "waalaxy": {
+    "wordmark": "/logos/wordmark/waalaxy.png"
+  },
+  "amplemarket": {
+    "mark": "/logos/mark/amplemarket.svg",
+    "wordmark": "/logos/wordmark/amplemarket.svg"
+  },
+  "klenty": {
+    "mark": "/logos/mark/klenty.jpg",
+    "wordmark": "/logos/wordmark/klenty.svg"
+  },
+  "mixmax": {
+    "mark": "/logos/mark/mixmax.svg",
+    "wordmark": "/logos/wordmark/mixmax.svg"
+  },
+  "nooks": {
+    "wordmark": "/logos/wordmark/nooks.svg"
+  },
+  "orum": {
+    "mark": "/logos/mark/orum.png",
+    "wordmark": "/logos/wordmark/orum.svg"
+  },
+  "aircall": {
+    "mark": "/logos/mark/aircall.svg",
+    "wordmark": "/logos/wordmark/aircall.svg"
+  },
+  "dialpad": {
+    "mark": "/logos/mark/dialpad.jpg",
+    "wordmark": "/logos/wordmark/dialpad.svg"
+  },
+  "kixie": {
+    "mark": "/logos/mark/kixie.jpg",
+    "wordmark": "/logos/wordmark/kixie.png"
+  },
+  "justcall": {
+    "mark": "/logos/mark/justcall.jpg",
+    "wordmark": "/logos/wordmark/justcall.svg"
+  },
+  "default": {
+    "mark": "/logos/mark/default.jpg",
+    "wordmark": "/logos/wordmark/default.svg"
+  },
+  "leandata": {
+    "mark": "/logos/mark/leandata.jpg",
+    "wordmark": "/logos/wordmark/leandata.svg"
+  },
+  "chilipiper": {
+    "mark": "/logos/mark/chilipiper.png",
+    "wordmark": "/logos/wordmark/chilipiper.svg"
+  },
+  "revenuehero": {
+    "mark": "/logos/mark/revenuehero.svg",
+    "wordmark": "/logos/wordmark/revenuehero.svg"
+  },
+  "calendly": {
+    "mark": "/logos/mark/calendly.svg",
+    "wordmark": "/logos/wordmark/calendly.svg"
+  },
+  "calcom": {
+    "mark": "/logos/mark/calcom.jpg",
+    "wordmark": "/logos/wordmark/calcom.svg"
+  },
+  "gong": {
+    "mark": "/logos/mark/gong.svg",
+    "wordmark": "/logos/wordmark/gong.svg"
+  },
+  "fathom": {
+    "mark": "/logos/mark/fathom.svg",
+    "wordmark": "/logos/wordmark/fathom.svg"
+  },
+  "avoma": {
+    "mark": "/logos/mark/avoma.jpg",
+    "wordmark": "/logos/wordmark/avoma.svg"
+  },
+  "granola": {
+    "mark": "/logos/mark/granola.svg",
+    "wordmark": "/logos/wordmark/granola.svg"
+  },
+  "fireflies": {
+    "mark": "/logos/mark/fireflies.svg",
+    "wordmark": "/logos/wordmark/fireflies.svg"
+  },
+  "11x": {
+    "mark": "/logos/mark/11x.jpg",
+    "wordmark": "/logos/wordmark/11x.svg"
+  },
+  "artisan": {
+    "mark": "/logos/mark/artisan.jpg",
+    "wordmark": "/logos/wordmark/artisan.webp"
+  },
+  "regieai": {
+    "mark": "/logos/mark/regieai.svg",
+    "wordmark": "/logos/wordmark/regieai.svg"
+  },
+  "aisdr": {
+    "mark": "/logos/mark/aisdr.jpg",
+    "wordmark": "/logos/wordmark/aisdr.svg"
+  },
+  "cargo": {
+    "mark": "/logos/mark/cargo.jpg",
+    "wordmark": "/logos/wordmark/cargo.svg"
+  },
+  "octave": {
+    "mark": "/logos/mark/octave.jpg",
+    "wordmark": "/logos/wordmark/octave.svg"
+  },
+  "relevanceai": {
+    "mark": "/logos/mark/relevanceai.jpg",
+    "wordmark": "/logos/wordmark/relevanceai.svg"
+  },
+  "lindy": {
+    "mark": "/logos/mark/lindy.jpg",
+    "wordmark": "/logos/wordmark/lindy.svg"
+  },
+  "trayai": {
+    "mark": "/logos/mark/trayai.jpg",
+    "wordmark": "/logos/wordmark/trayai.svg"
+  },
+  "pipedream": {
+    "mark": "/logos/mark/pipedream.jpg",
+    "wordmark": "/logos/wordmark/pipedream.svg"
+  },
+  "bardeen": {
+    "mark": "/logos/mark/bardeen.jpg",
+    "wordmark": "/logos/wordmark/bardeen.svg"
+  },
+  "phantombuster": {
+    "wordmark": "/logos/wordmark/phantombuster.svg"
+  },
+  "apify": {
+    "mark": "/logos/mark/apify.svg",
+    "wordmark": "/logos/wordmark/apify.svg"
+  },
+  "firecrawl": {
+    "mark": "/logos/mark/firecrawl.svg",
+    "wordmark": "/logos/wordmark/firecrawl.svg"
+  },
+  "browseai": {
+    "mark": "/logos/mark/browseai.jpg",
+    "wordmark": "/logos/wordmark/browseai.png"
+  },
+  "texau": {
+    "mark": "/logos/mark/texau.jpg",
+    "wordmark": "/logos/wordmark/texau.svg"
+  },
+  "builtwith": {
+    "mark": "/logos/mark/builtwith.svg",
+    "wordmark": "/logos/wordmark/builtwith.svg"
+  },
+  "gemini": {
+    "mark": "/logos/mark/gemini.svg",
+    "wordmark": "/logos/wordmark/gemini.svg"
+  },
+  "perplexity": {
+    "mark": "/logos/mark/perplexity.png",
+    "wordmark": "/logos/wordmark/perplexity.svg"
+  },
+  "claudecode": {
+    "mark": "/logos/mark/claudecode.svg",
+    "wordmark": "/logos/wordmark/claudecode.svg"
+  },
+  "lovable": {
+    "mark": "/logos/mark/lovable.svg",
+    "wordmark": "/logos/wordmark/lovable.svg"
+  },
+  "v0": {
+    "mark": "/logos/mark/v0.jpg",
+    "wordmark": "/logos/wordmark/v0.svg"
+  },
+  "bolt": {
+    "mark": "/logos/mark/bolt.svg",
+    "wordmark": "/logos/wordmark/bolt.svg"
+  },
+  "hightouch": {
+    "mark": "/logos/mark/hightouch.svg",
+    "wordmark": "/logos/wordmark/hightouch.svg"
+  },
+  "census": {
+    "mark": "/logos/mark/census.svg",
+    "wordmark": "/logos/wordmark/census.svg"
+  },
+  "hex": {
+    "mark": "/logos/mark/hex.png",
+    "wordmark": "/logos/wordmark/hex.svg"
+  },
+  "metabase": {
+    "mark": "/logos/mark/metabase.jpg",
+    "wordmark": "/logos/wordmark/metabase.svg"
+  },
+  "equals": {
+    "mark": "/logos/mark/equals.png",
+    "wordmark": "/logos/wordmark/equals.svg"
+  },
+  "webflow": {
+    "mark": "/logos/mark/webflow.svg",
+    "wordmark": "/logos/wordmark/webflow.svg"
+  },
+  "framer": {
+    "mark": "/logos/mark/framer.svg",
+    "wordmark": "/logos/wordmark/framer.svg"
+  },
+  "typeform": {
+    "mark": "/logos/mark/typeform.svg",
+    "wordmark": "/logos/wordmark/typeform.svg"
+  },
+  "tally": {
+    "mark": "/logos/mark/tally.jpg",
+    "wordmark": "/logos/wordmark/tally.png"
+  },
+  "fillout": {
+    "mark": "/logos/mark/fillout.png",
+    "wordmark": "/logos/wordmark/fillout.png"
+  },
+  "intercom": {
+    "mark": "/logos/mark/intercom.svg",
+    "wordmark": "/logos/wordmark/intercom.svg"
+  },
+  "pylon": {
+    "mark": "/logos/mark/pylon.jpg",
+    "wordmark": "/logos/wordmark/pylon.svg"
+  },
+  "front": {
+    "mark": "/logos/mark/front.png",
+    "wordmark": "/logos/wordmark/front.svg"
+  },
+  "vitally": {
+    "mark": "/logos/mark/vitally.png",
+    "wordmark": "/logos/wordmark/vitally.png"
+  },
+  "churnzero": {
+    "mark": "/logos/mark/churnzero.svg",
+    "wordmark": "/logos/wordmark/churnzero.svg"
+  },
+  "notion": {
+    "mark": "/logos/mark/notion.svg"
+  },
+  "loom": {
+    "mark": "/logos/mark/loom.svg"
+  },
+  "showpad": {
+    "mark": "/logos/mark/showpad.svg"
+  },
+  "pitch": {
+    "mark": "/logos/mark/pitch.svg"
+  },
+  "blitzapi": {
+    "mark": "/logos/mark/blitzapi.png"
+  },
+  "treg": {
+    "mark": "/logos/mark/treg.svg"
+  },
+  "userflow": {
+    "mark": "/logos/mark/userflow.png"
+  },
+  "gamma": {
+    "mark": "/logos/mark/gamma.svg"
   }
 }
