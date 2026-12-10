@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: `%s - ${siteConfig.name}`,
   },
   description:
-    "Fractional GTM engineering, audits, and automation for early-stage B2B teams: cleaner CRM data, tighter lead routing, and outbound systems that don't run on manual work.",
+    "GTM systems engineering for lean B2B teams: enrichment, qualification, routing, human review steps, CRM data integrity and the handoff to sales.",
   keywords: [
     "GTM engineer",
     "fractional GTM engineering",
@@ -20,7 +20,8 @@ export const metadata: Metadata = {
     "lead routing",
     "CRM architecture",
     "data enrichment",
-    "outbound automation",
+    "GTM systems engineering",
+    "CRM data quality",
     "GTM audit",
   ],
   authors: [{ name: siteConfig.name }],
@@ -29,14 +30,14 @@ export const metadata: Metadata = {
     url: siteConfig.siteUrl,
     title: `${siteConfig.name} - ${siteConfig.role}`,
     description:
-      "I build the GTM systems early-stage teams need before they hire a full RevOps function.",
+      siteConfig.shortBio,
     siteName: siteConfig.name,
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} - ${siteConfig.role}`,
     description:
-      "I build the GTM systems early-stage teams need before they hire a full RevOps function.",
+      siteConfig.shortBio,
   },
   robots: {
     index: true,
@@ -54,7 +55,7 @@ function StructuredData() {
         name: `${siteConfig.name} GTM Engineering`,
         url: siteConfig.siteUrl,
         description:
-          "Fractional GTM engineering, audits, and automation for early-stage B2B companies: lead routing, CRM architecture, data enrichment, and outbound systems.",
+          "GTM systems engineering for lean B2B teams: enrichment, qualification, routing, human review steps, CRM data integrity and the handoff to sales.",
         areaServed: "Worldwide",
         provider: { "@id": `${siteConfig.siteUrl}/#person` },
       },

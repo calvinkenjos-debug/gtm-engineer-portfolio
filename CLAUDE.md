@@ -11,27 +11,51 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run start` — serve the production build
 - `npm run lint` — ESLint (flat config, `eslint.config.mjs`)
 
-There is no test runner configured. This is a single-page marketing site with no
-routes beyond `/`; there is nothing to run "a single test" against.
+There is no test runner configured. `npm run build` is the check: it type-checks
+and statically generates every route, including each `/tools/[slug]` review page.
+
+`node --env-file=$HOME/.config/brandfetch/.env scripts/fetch-logos.mjs` fetches
+logos for tools missing from `src/content/logo-manifest.json`. It is incremental,
+and the Brandfetch key has a small monthly quota (100 calls), so don't pass
+`--force` casually. When the quota is spent, use the vendor's own site icon
+(apple-touch-icon or favicon.svg) and add it to the manifest by hand.
 
 ## Architecture
 
-Single-page Next.js App Router site (`src/app/page.tsx`) assembled from section
-components in `src/components/`, each one a self-contained `<section>`. To
-reorder or remove a section, edit the list in `page.tsx` — nothing else depends
-on section order.
+Next.js App Router site. Routes: `/` (home, assembled from section components in
+`src/components/`, each a self-contained `<section>`; reorder or remove sections
+in `src/app/page.tsx`), `/tools` (tool directory), `/tools/[slug]` (editorial
+review pages, statically generated with `dynamicParams = false`), `/grid-room`,
+and `/digital-products` (noindex stub).
+
+**Positioning** (details in PRODUCT.md): hands-on GTM systems engineering for
+lean B2B teams whose data, routing and revenue workflows are hard to trust or
+operate. Lead with enrichment, qualification, routing, human review, CRM
+integrity and handoff. Don't drift back to broad growth, AI or full-funnel claims.
+
+**Tool directory and reviews.** `src/content/tools.ts` holds every listing plus
+`directoryMeta` (selection criteria, sources, disclosure, `lastReviewed`). Bump
+`lastReviewed` when listings are re-checked. `src/content/tool-reviews.ts` holds
+the review pages; only slugs with an entry get a page, and the directory card
+links to it instead of the vendor. Review facts (pricing model, free option,
+integrations, data handling) must come from a vendor page listed in `sources`.
+A CRM integration is "native" only when the vendor documents it; otherwise it is
+"not-documented", never "no". "In my stack" comes from `stack.ts` and must stay
+literally true. Categories that involve platform-terms or privacy risk
+(LinkedIn automation, scraping) carry a `note`; never describe tools as working
+around platform limits.
 
 **Content is separated from presentation.** Every section's copy lives in
 `src/content/*.ts` as typed arrays/objects (`problems.ts`, `services.ts`,
-`stack.ts`, `proof.ts`, `process.ts`, `testimonials.ts`, `faq.ts`). Components
+`stack.ts`, `proof.ts`, `process.ts`, `testimonials.ts`, `faq.ts`, `tools.ts`,
+`tool-reviews.ts`). All copy follows `humanizer skill.md` in the repo root: no
+em dashes, no not-X-but-Y contrasts, no unsourced metrics. Components
 import and map over this data rather than hardcoding copy in JSX. When editing
 site copy, edit the content file, not the component.
 
 **Identity and contact links are centralized** in `src/lib/site-config.ts`
-(`siteConfig`). Name, role, email, booking link, LinkedIn, and site URL are all
-placeholder values (`[Your Name]`, `example.com`, etc.) marked in that file's
-comments — every one of them must be replaced before launch, since they also
-feed the JSON-LD in `layout.tsx` and `public/llms.txt`.
+(`siteConfig`) and feed the JSON-LD in `layout.tsx` and the page metadata.
+`public/llms.txt` repeats some of it by hand, so update both together.
 
 **Design tokens live in `src/app/globals.css`** as CSS custom properties
 consumed through a Tailwind v4 `@theme inline` block (not `tailwind.config.js` —
@@ -67,24 +91,23 @@ automatically.
 server components) — this is the only icon library in the project; don't add
 a second one (e.g. lucide-react).
 
-**Tool-stack logos:** the Systems section intentionally renders tool names as
-styled text pills, not brand logos. Simple Icons doesn't carry most of the
-smaller GTM tools in this stack (Clay, Apollo, ZoomInfo, Outreach, etc.) or
-Salesforce/LinkedIn (excluded from that set on brand grounds), so a mixed
-real-logo/text-wordmark treatment would look inconsistent. If real logos are
-added later, source them consistently (all real SVGs or none) rather than
-mixing styles — see the `company-logos` skill guardrails.
+**Tool logos** are real brand marks rendered by `src/components/ToolLogo.tsx`
+from `src/content/logo-manifest.json` (files in `public/logos/mark/`, fetched
+from Brandfetch, or from the vendor's own site icon when the quota is out).
+Tools with no asset fall back to a two-letter monogram chip. Simple Icons
+doesn't carry most smaller GTM tools, so don't switch sources piecemeal.
 
-**Proof and testimonials content is placeholder data**, not fabricated
-claims: `src/content/proof.ts` and `testimonials.ts` use bracketed
-`[placeholder]` text and are visually marked in their components (dashed
-borders, "Template slot" / "Awaiting real quotes" labels). Replace the
-content-file data with real engagements before launch; don't just restyle the
-placeholder text in place.
+**Proof and testimonials are placeholder data** (`src/content/proof.ts`,
+`testimonials.ts`). Both are off the home page: `<Proof />` is commented out in
+`page.tsx` and its nav link removed. Turn them back on only after the content
+files hold real, approved engagements; don't just restyle the placeholders. The
+hero carries no performance figures for the same reason: its right panel is a
+labelled synthetic record. Never add a metric without a source.
 
 **SEO/AEO:** `src/app/layout.tsx` injects `@graph` JSON-LD (`ProfessionalService`,
 `Person`, `WebSite`); `src/components/Faq.tsx` injects its own `FAQPage`
-JSON-LD scoped to that section. `src/app/sitemap.ts` and `robots.ts` use the
+JSON-LD scoped to that section; `/tools` adds an `ItemList` and each review page
+a `Review`. `src/app/sitemap.ts` (includes every review page) and `robots.ts` use the
 Next.js Metadata API (not static files). `public/llms.txt` is a
 manually-maintained AEO summary — update it if service/tool/FAQ content
 changes materially, it won't regenerate itself.

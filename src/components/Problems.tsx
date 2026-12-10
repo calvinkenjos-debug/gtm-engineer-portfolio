@@ -43,16 +43,14 @@ export function Problems() {
               None of this is a tooling problem. It&apos;s a systems problem.
             </h2>
             <span className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface px-3 py-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
+              <span className="size-2 rounded-full bg-accent" aria-hidden />
               <span className="mono-tag text-ink-secondary">{problems.length} breakdowns, all mapped below</span>
             </span>
           </div>
         </Reveal>
 
         <div
+          data-problems
           className="relative mt-10"
           onMouseMove={handleMove}
           onMouseLeave={() => setActive(null)}
@@ -64,15 +62,29 @@ export function Problems() {
               return (
                 <li
                   key={problem.code}
+                  tabIndex={0}
                   onMouseEnter={() => setActive(i)}
-                  className={`flex items-center gap-4 border-b border-border px-5 py-4 transition-colors last:border-b-0 ${
+                  onFocus={(e) => {
+                    // Keyboard users get the same preview, anchored to the row.
+                    const row = e.currentTarget.getBoundingClientRect();
+                    const box = e.currentTarget.closest("[data-problems]")!.getBoundingClientRect();
+                    mouseX.set(row.left - box.left + 280);
+                    mouseY.set(row.top - box.top);
+                    setActive(i);
+                  }}
+                  onBlur={() => setActive(null)}
+                  className={`flex items-start gap-4 border-b border-border px-5 py-4 transition-colors last:border-b-0 focus-visible:outline-offset-[-2px] md:items-center ${
                     isActive ? "bg-accent-soft" : ""
                   }`}
                 >
-                  <span className="mono-tag w-16 shrink-0 text-ink-faint">{problem.code}</span>
-                  <Icon size={18} weight="bold" className={isActive ? "text-accent" : "text-ink-faint"} />
-                  <span className={`text-sm font-medium ${isActive ? "text-ink" : "text-ink-secondary"}`}>
-                    {problem.title}
+                  <span className="mono-tag hidden w-16 shrink-0 text-ink-faint sm:block">{problem.code}</span>
+                  <Icon size={18} weight="bold" className={`mt-0.5 shrink-0 md:mt-0 ${isActive ? "text-accent" : "text-ink-faint"}`} aria-hidden />
+                  <span>
+                    <span className={`block text-sm font-medium ${isActive ? "text-ink" : "text-ink-secondary"}`}>
+                      {problem.title}
+                    </span>
+                    {/* Visible on touch screens, where there is no hover preview; read by screen readers everywhere. */}
+                    <span className="mt-1 block text-sm leading-relaxed text-ink-secondary md:sr-only">{problem.body}</span>
                   </span>
                 </li>
               );

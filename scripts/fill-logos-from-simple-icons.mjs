@@ -18,6 +18,9 @@ const SIMPLE_ICON_SLUG = {
   bigquery: "googlebigquery",
   snowflake: "snowflake",
   databricks: "databricks",
+  notion: "notion",
+  loom: "loom",
+  showpad: "showpad",
 };
 
 const MANIFEST_PATH = path.join(process.cwd(), "src", "content", "logo-manifest.json");

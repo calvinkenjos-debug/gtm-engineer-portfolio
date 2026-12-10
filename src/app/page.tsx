@@ -4,7 +4,6 @@ import { Problems } from "@/components/Problems";
 import { Services } from "@/components/Services";
 import { Stages } from "@/components/Stages";
 import { Systems } from "@/components/Systems";
-import { Proof } from "@/components/Proof";
 import { Process } from "@/components/Process";
 import { Faq } from "@/components/Faq";
 import { Cta } from "@/components/Cta";
@@ -20,7 +19,7 @@ export default function Home() {
         <Services />
         <Stages />
         <Systems />
-        <Proof />
+        {/* <Proof /> stays off until src/content/proof.ts holds real, approved engagements. */}
         <Process />
         <Faq />
         <Cta />

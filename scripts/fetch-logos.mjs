@@ -4,6 +4,7 @@
 // Brandfetch Brand API and cache it locally under public/logos/. Run with:
 //
 //   node --env-file=.env.local scripts/fetch-logos.mjs
+//   (or --env-file=~/.config/brandfetch/.env)
 //
 // BRANDFETCH_API_KEY must be set in .env.local (gitignored), never committed
 // or referenced from client-side code.
@@ -18,40 +19,13 @@ if (!API_KEY) {
   process.exit(1);
 }
 
-// slug -> domain Brandfetch should resolve. Tools with no reasonable
-// standalone domain (e.g. Claygent, a Clay feature) are omitted on purpose
-// and stay as text labels in the UI.
-const TOOLS = {
-  hubspot: "hubspot.com",
-  salesforce: "salesforce.com",
-  attio: "attio.com",
-  clay: "clay.com",
-  apollo: "apollo.io",
-  zoominfo: "zoominfo.com",
-  clearbit: "clearbit.com",
-  hunter: "hunter.io",
-  smartlead: "smartlead.ai",
-  instantly: "instantly.ai",
-  outreach: "outreach.io",
-  salesloft: "salesloft.com",
-  heyreach: "heyreach.io",
-  n8n: "n8n.io",
-  make: "make.com",
-  zapier: "zapier.com",
-  workato: "workato.com",
-  linkedin: "linkedin.com",
-  rb2b: "rb2b.com",
-  crunchbase: "crunchbase.com",
-  bombora: "bombora.com",
-  claude: "anthropic.com",
-  openai: "openai.com",
-  cursor: "cursor.com",
-  replit: "replit.com",
-  bigquery: "cloud.google.com",
-  snowflake: "snowflake.com",
-  databricks: "databricks.com",
-  supabase: "supabase.com",
-};
+// slug -> domain Brandfetch should resolve, taken from the /tools directory
+// data (a superset of stack.ts). Node strips the TS types on import.
+import { toolCategories } from "../src/content/tools.ts";
+
+const TOOLS = Object.fromEntries(
+  toolCategories.flatMap((c) => c.tools.map((t) => [t.slug, t.domain])),
+);
 
 const OUT_DIR = path.join(process.cwd(), "public", "logos");
 const MARK_DIR = path.join(OUT_DIR, "mark");
