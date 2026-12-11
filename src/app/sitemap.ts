@@ -1,6 +1,12 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { toolReviews } from "@/content/tool-reviews";
+import { stackLayers } from "@/content/stack";
+
+// Only reviews of tools actually used in the stack are listed. The rest stay
+// reachable but out of the sitemap until the domain has authority, so Google
+// does not read a new site as 130 templated pages plus one pitch.
+const stackSlugs = new Set(stackLayers.flatMap((l) => l.tools.map((t) => t.slug)));
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -22,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    ...toolReviews.map((r) => ({
+    ...toolReviews.filter((r) => stackSlugs.has(r.slug)).map((r) => ({
       url: `${siteConfig.siteUrl}/tools/${r.slug}`,
       lastModified: new Date(r.lastReviewed),
       changeFrequency: "monthly" as const,

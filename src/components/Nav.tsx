@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { List, X } from "@phosphor-icons/react/dist/ssr";
 import { siteConfig } from "@/lib/site-config";
 
@@ -16,7 +17,6 @@ const sectionLinks = [
 const pageLinks = [
   { href: "/grid-room", label: "Grid Room" },
   { href: "/tools", label: "Tools" },
-  { href: "/digital-products", label: "Digital Products" },
 ];
 
 export function Nav() {
@@ -28,9 +28,9 @@ export function Nav() {
       style={{ background: "var(--color-canvas)", borderColor: "var(--color-border)" }}
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
-        <a href="/#top" className="font-mono text-sm font-medium tracking-tight text-ink">
+        <Link href="/#top" className="font-mono text-sm font-medium tracking-tight text-ink">
           {siteConfig.name}
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
           {sectionLinks.map((link) => (
