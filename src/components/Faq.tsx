@@ -30,7 +30,7 @@ export function Faq() {
       <div className="mx-auto max-w-[720px] px-6">
         <Reveal>
           <h2 className="text-2xl font-medium tracking-tight text-ink md:text-3xl">
-            Questions worth answering directly.
+            What people ask before hiring a stranger.
           </h2>
         </Reveal>
 

@@ -15,7 +15,7 @@ export function Services() {
       <div className="mx-auto max-w-[1200px] px-6">
         <Reveal>
           <h2 className="max-w-[24ch] balance text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-            Four ways to work together.
+            Four ways to hire me. Start with the smallest.
           </h2>
         </Reveal>
 

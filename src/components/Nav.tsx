@@ -24,8 +24,8 @@ export function Nav() {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b backdrop-blur-md backdrop-saturate-150"
-      style={{ background: "var(--glass-bg)", borderColor: "var(--glass-border)" }}
+      className="sticky top-0 z-40 border-b"
+      style={{ background: "var(--color-canvas)", borderColor: "var(--color-border)" }}
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
         <a href="/#top" className="font-mono text-sm font-medium tracking-tight text-ink">

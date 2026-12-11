@@ -8,7 +8,7 @@ export function Process() {
         <Reveal>
           <div className="max-w-[60ch]">
             <h2 className="text-2xl font-medium tracking-tight text-ink md:text-3xl">
-              How an engagement actually runs.
+              What happens after you book the call.
             </h2>
           </div>
         </Reveal>

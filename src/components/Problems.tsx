@@ -40,7 +40,7 @@ export function Problems() {
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="max-w-[24ch] balance text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-              None of this is a tooling problem. It&apos;s a systems problem.
+              Six ways a perfectly good CRM ends up lying to you.
             </h2>
             <span className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface px-3 py-1.5">
               <span className="size-2 rounded-full bg-accent" aria-hidden />

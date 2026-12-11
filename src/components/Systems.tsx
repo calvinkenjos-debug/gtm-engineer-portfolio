@@ -10,10 +10,10 @@ export function Systems() {
         <Reveal>
           <div className="max-w-[60ch]">
             <h2 className="text-2xl font-medium tracking-tight text-ink md:text-3xl">
-              I don&apos;t collect tools. I wire them into one operating system.
+              I don&apos;t collect tools. I make the ones you have talk to each other.
             </h2>
             <p className="mt-3 text-base text-ink-secondary">
-              The connective tissue between data, workflows, and revenue execution, built layer by layer.
+              Data, workflows and revenue handoffs, wired together one layer at a time.
             </p>
           </div>
         </Reveal>

@@ -14,11 +14,11 @@ export function Stages() {
           <div className="max-w-[64ch]">
             <span className="mono-tag text-accent">Whoever&apos;s reading this, one of these is you</span>
             <h2 className="mt-3 max-w-[26ch] balance text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-              The work looks different at every stage.
+              A five-person team and a fifty-person team break in different places.
             </h2>
             <p className="mt-4 max-w-[60ch] text-base text-ink-secondary md:text-lg">
-              What actually needs building depends less on your industry than on how many people are touching the
-              funnel and whether anyone agreed on what happens next.
+              What needs building depends on how many people touch the funnel and whether anyone agreed on what
+              happens next.
             </p>
           </div>
         </Reveal>
