@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check, HandPalm } from "@phosphor-icons/react/dist/ssr";
 import { siteConfig } from "@/lib/site-config";
+import { personas, defaultPersona, type PersonaKey } from "@/content/personas";
 
 // Illustrative only: one inbound record moving through the system, labelled
 // synthetic on screen. No performance figures here unless they are sourced.
@@ -10,7 +11,9 @@ const exampleSteps = [
   { state: "Held for review", detail: "That owner is on leave. A person picks the backup before anything gets sent.", review: true },
 ];
 
-export function Hero() {
+export function Hero({ persona = defaultPersona }: { persona?: PersonaKey }) {
+  const copy = personas[persona];
+  const bookUrl = `${siteConfig.bookCallUrl}?utm_source=site&utm_content=${persona}`;
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="relative mx-auto grid max-w-[1200px] gap-12 px-6 pt-16 pb-24 md:grid-cols-[1.25fr_1fr] md:items-center md:pt-20 md:pb-32">
@@ -21,20 +24,19 @@ export function Hero() {
           </span>
 
           <h1 className="balance mt-6 max-w-[20ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-            Your best lead just landed with a rep who quit in March.
+            {copy.headline}
           </h1>
 
           <p className="mt-6 max-w-[54ch] text-base text-ink-secondary md:text-lg">
-            I fix the enrichment, routing and CRM rules behind that. I build inside the stack you already pay for, and
-            I keep a person in the loop wherever a wrong call would cost you an account.
+            {copy.body}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
-              href={siteConfig.bookCallUrl}
+              href={bookUrl}
               className="inline-flex items-center gap-2 rounded-button bg-ink px-5 py-3 text-sm font-medium text-canvas transition-colors hover:bg-accent"
             >
-              {siteConfig.ctaLabel}
+              {copy.ctaLabel}
               <ArrowUpRight size={16} weight="bold" aria-hidden />
             </a>
             <a
