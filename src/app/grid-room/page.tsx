@@ -8,6 +8,7 @@ import { Hub } from "@lucasmarkes/hairline/react";
 
 export const metadata: Metadata = {
   title: "The Grid Room",
+  alternates: { canonical: "/grid-room" },
   description:
     "Six Bitscale grids — real GTM engineering systems, from account foundation to enterprise governance — built in the open and walked through on video.",
 };
