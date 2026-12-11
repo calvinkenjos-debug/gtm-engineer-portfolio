@@ -8,7 +8,7 @@ export function Cta() {
             <div className="relative mx-auto max-w-[720px] px-6 text-center">
         <Reveal>
           <h2 className="balance text-3xl font-medium tracking-tight md:text-4xl">
-            Tell me what's broken. I'll find the rule behind it.
+            Tell me what&apos;s broken. I&apos;ll find the rule behind it.
           </h2>
           <p className="mx-auto mt-4 max-w-[48ch] text-base text-dark-text-secondary">
             Start with an audit if you want proof first, or book a call if you already know what needs fixing.
