@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.name} - ${siteConfig.role}`,
+    default: `${siteConfig.name} | GTM Engineer for lead routing and CRM data`,
     template: `%s - ${siteConfig.name}`,
   },
   description:

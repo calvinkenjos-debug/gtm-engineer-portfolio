@@ -2,14 +2,8 @@ import { ArrowUpRight, Check, HandPalm } from "@phosphor-icons/react/dist/ssr";
 import { siteConfig } from "@/lib/site-config";
 import { personas, defaultPersona, type PersonaKey } from "@/content/personas";
 
-// Illustrative only: one inbound record moving through the system, labelled
-// synthetic on screen. No performance figures here unless they are sourced.
-const exampleSteps = [
-  { state: "Enriched", detail: "Two data sources filled the blanks. They disagreed on headcount, so the record got a flag." },
-  { state: "Qualified", detail: "Great fit, lukewarm intent. Scored separately, so one score can't hide the other." },
-  { state: "Routed", detail: "The company is already a customer. The lead goes to its account owner, not the next rep in the wheel." },
-  { state: "Held for review", detail: "That owner is on leave. A person picks the backup before anything gets sent.", review: true },
-];
+// Illustrative only: each persona gets a labelled synthetic record. No
+// performance figures here unless they are sourced.
 
 export function Hero({ persona = defaultPersona }: { persona?: PersonaKey }) {
   const copy = personas[persona];
@@ -50,11 +44,11 @@ export function Hero({ persona = defaultPersona }: { persona?: PersonaKey }) {
 
         <figure className="rounded-card border border-border bg-surface p-5">
           <figcaption className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-border pb-3">
-            <span className="text-sm font-medium text-ink">Lead #4,821: caught before it hit your AE</span>
-            <span className="font-mono text-[11px] text-ink-faint">Synthetic record</span>
+            <span className="text-sm font-medium text-ink">{copy.card.title}</span>
+            <span className="font-mono text-[11px] text-ink-faint">{copy.card.tag}</span>
           </figcaption>
           <ol className="mt-4 space-y-4">
-            {exampleSteps.map((step) => (
+            {copy.card.steps.map((step) => (
               <li key={step.state} className="flex gap-3">
                 <span
                   className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${

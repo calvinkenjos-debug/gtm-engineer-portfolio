@@ -22,6 +22,10 @@ This project uses the [`geist`](https://www.npmjs.com/package/geist) npm package
 
 See [CLAUDE.md](./CLAUDE.md) for architecture notes, and `src/lib/site-config.ts` for placeholder values (name, email, booking link) that need to be filled in before launch.
 
+## PostHog
+
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` to the project token from PostHog. The example uses the US host; change it to `https://eu.i.posthog.com` if your PostHog project is in the EU. Set the same variables in your hosting provider to enable analytics in production.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
