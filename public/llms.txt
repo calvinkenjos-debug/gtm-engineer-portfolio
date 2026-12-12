@@ -1,8 +1,14 @@
-# Joseph Kenston Calvin, GTM systems engineer
+# Joseph Kenston Calvin, GTM Engineer for lead routing and CRM data
 
-> Hands-on GTM systems engineering for lean B2B teams whose data, routing and revenue
-> workflows have become hard to trust or operate. Work covers enrichment, qualification,
-> routing, human review steps, CRM data integrity and the handoff to sales.
+> I fix the enrichment, routing and CRM rules behind lost and misrouted leads, inside the
+> stack a team already pays for. A person reviews any call that could cost an account.
+> Work covers enrichment, qualification, routing, human review steps, CRM data integrity
+> and the handoff to sales.
+
+## Who I work with
+- Ops and RevOps leads whose leads land with the wrong owner or a rep who left.
+- Founders whose reps still build lists and clean data by hand.
+- Agencies that inherit a client's messy CRM and need it fixed and handed back documented.
 
 ## Services
 - Audit: a prioritized teardown of an existing GTM stack, funnel and CRM, with a ranked fix list.
