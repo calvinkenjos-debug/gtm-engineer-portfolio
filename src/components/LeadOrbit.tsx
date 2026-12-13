@@ -32,28 +32,53 @@ function useMedia(query: string) {
   );
 }
 
-function PanelFace({ step }: { step: OrbitStep }) {
+/** Where a panel sits: at the front, just gone by on the left, or anywhere else. */
+type Place = "front" | "passed" | "away";
+
+// Only the front panel shows its line. A panel that has gone by shows its name at
+// the right-hand end, the part still facing the visitor.
+function PanelFace({ step, place = "front" }: { step: OrbitStep; place?: Place }) {
   const person = !step.slug;
+  const fade = "transition-opacity duration-500 motion-reduce:transition-none";
+  const icon = step.slug ? (
+    <ToolLogo name={step.name} slug={step.slug} size={30} className="shrink-0" />
+  ) : (
+    <HandPalm size={30} weight="fill" className="shrink-0" aria-hidden />
+  );
   return (
     <div
-      className={`flex h-full w-full items-center gap-3.5 rounded-card border px-4 ${
+      className={`relative h-full w-full rounded-card border ${
         person ? "border-accent bg-accent text-accent-on" : "border-border-strong bg-surface text-ink"
       }`}
     >
-      {step.slug ? (
-        <ToolLogo name={step.name} slug={step.slug} size={30} className="shrink-0" />
-      ) : (
-        <HandPalm size={30} weight="fill" className="shrink-0" aria-hidden />
+      <div className={`flex h-full items-center gap-3.5 px-4 ${fade} ${place === "passed" ? "opacity-0" : ""}`}>
+        {icon}
+        <span className="min-w-0 text-left">
+          <span className="block text-base font-medium leading-tight">{step.name}</span>
+          <span
+            className={`mt-1 block text-[13px] leading-snug ${fade} ${person ? "" : "text-ink-secondary"} ${
+              place === "front" ? "" : "opacity-0"
+            }`}
+          >
+            {step.line}
+          </span>
+        </span>
+      </div>
+      {place !== "front" && (
+        <div
+          className={`absolute inset-0 flex items-center justify-end gap-3 px-4 ${fade} ${
+            place === "passed" ? "starting:opacity-0" : "opacity-0"
+          }`}
+        >
+          <span className="text-base font-medium leading-tight">{step.name}</span>
+          {icon}
+        </div>
       )}
-      <span className="min-w-0 text-left">
-        <span className="block text-base font-medium leading-tight">{step.name}</span>
-        <span className={`mt-1 block text-[13px] leading-snug ${person ? "" : "text-ink-secondary"}`}>{step.line}</span>
-      </span>
     </div>
   );
 }
 
-function CurvedPanel({ step, angle }: { step: OrbitStep; angle: number }) {
+function CurvedPanel({ step, angle, place }: { step: OrbitStep; angle: number; place: Place }) {
   const slice = ARC / STRIPS;
   const sliceW = PANEL_W / STRIPS;
   const chord = 2 * RADIUS * Math.sin((slice * Math.PI) / 360) + 1.8;
@@ -75,7 +100,7 @@ function CurvedPanel({ step, angle }: { step: OrbitStep; angle: number }) {
       >
         <div className="orbit-face">
           <div className="absolute top-0 h-full" style={{ width: PANEL_W, left: -i * sliceW }}>
-            <PanelFace step={step} />
+            <PanelFace step={step} place={place} />
           </div>
         </div>
         <div className="orbit-face orbit-back" style={{ borderRadius: backRadius }} />
@@ -129,6 +154,8 @@ export function LeadOrbit({ orbit }: { orbit: PersonaOrbit }) {
     return () => clearTimeout(timer);
   }, [running, turn, active, personIndex]);
 
+  const placeOf = (i: number): Place =>
+    i === active ? "front" : (i + 1) % steps.length === active ? "passed" : "away";
   const pending = active < personIndex ? orbit.pending : undefined;
 
   return (
@@ -168,7 +195,7 @@ export function LeadOrbit({ orbit }: { orbit: PersonaOrbit }) {
               <div className="orbit-3d orbit-tilt">
                 <div className="orbit-3d orbit-spin" style={{ transform: `rotateY(${(-360 / steps.length) * shown}deg)` }}>
                   {steps.map((s, i) => (
-                    <CurvedPanel key={s.name} step={s} angle={(360 / steps.length) * i} />
+                    <CurvedPanel key={s.name} step={s} angle={(360 / steps.length) * i} place={placeOf(i)} />
                   ))}
                 </div>
               </div>
