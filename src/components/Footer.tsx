@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
 export function Footer() {
@@ -12,6 +13,15 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-6 text-sm text-dark-text-secondary">
+          <Link href="/sample-audit" className="hover:text-dark-text">
+            Sample audit
+          </Link>
+          <Link href="/tools" className="hover:text-dark-text">
+            Tools
+          </Link>
+          <Link href="/grid-room" className="hover:text-dark-text">
+            Grid Room
+          </Link>
           <a href={`mailto:${siteConfig.email}`} className="hover:text-dark-text">
             {siteConfig.email}
           </a>

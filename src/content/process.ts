@@ -5,19 +5,19 @@ export interface ProcessStep {
 
 export const processSteps: ProcessStep[] = [
   {
-    name: "Diagnose",
-    body: "A full audit of the funnel, the CRM, and every handoff between them. I map what actually happens, not what the org chart says happens.",
+    name: "We talk for 30 minutes",
+    body: "You tell me what keeps going wrong. If an audit won't help, I'll say so on the call.",
   },
   {
-    name: "Design",
-    body: "A system architecture, not a list of automations. Routing logic, enrichment waterfall, and SLAs get specified before anything gets built.",
+    name: "I read your setup",
+    body: "I follow real leads from the form to the rep with read-only access, and note every rule they hit on the way.",
   },
   {
-    name: "Implement",
-    body: "I build the workflows, wire the tools, and instrument the reporting myself. No handoff to a second team halfway through.",
+    name: "We go through the list",
+    body: "You see each problem, the records behind it, and the one I'd fix first.",
   },
   {
-    name: "Hand off",
-    body: "Documentation and training so your team can run the system without me, or a fractional arrangement if you want me to keep running it.",
+    name: "You choose who fixes it",
+    body: "It can be your team, me or another contractor. The report gives any of them enough to start.",
   },
 ];

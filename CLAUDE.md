@@ -53,6 +53,13 @@ em dashes, no not-X-but-Y contrasts, no unsourced metrics. Components
 import and map over this data rather than hardcoding copy in JSX. When editing
 site copy, edit the content file, not the component.
 
+**Home page order** is an argument, so keep it: hero, problems, sample audit, the
+audit offer, process, other ways to work, FAQ, final call to action. The audit is the
+one offer the page sells. No price appears on the site; the FAQ explains how it is set.
+`/sample-audit` renders `src/content/sample-audit.ts`, an invented company whose
+figures must stay labelled as a sample and must add up. Booking links go through
+`bookingLink()` so each one carries its placement.
+
 **Identity and contact links are centralized** in `src/lib/site-config.ts`
 (`siteConfig`) and feed the JSON-LD in `layout.tsx` and the page metadata.
 `public/llms.txt` repeats some of it by hand, so update both together.

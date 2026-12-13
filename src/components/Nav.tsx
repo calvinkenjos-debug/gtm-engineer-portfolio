@@ -3,20 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { List, X } from "@phosphor-icons/react/dist/ssr";
-import { siteConfig } from "@/lib/site-config";
+import { bookingLink, siteConfig } from "@/lib/site-config";
 
 const sectionLinks = [
-  { href: "/#services", label: "Services" },
-  { href: "/#systems", label: "Systems" },
-  { href: "/#process", label: "Process" },
+  { href: "/#sample", label: "Sample audit" },
+  { href: "/#audit", label: "What you get" },
+  { href: "/#process", label: "How it works" },
   { href: "/#faq", label: "FAQ" },
-];
-
-// These leave the single page, so they're set apart from the scroll-anchor
-// links (divider + pill style) instead of blending in as another "#" tab.
-const pageLinks = [
-  { href: "/grid-room", label: "Grid Room" },
-  { href: "/tools", label: "Tools" },
 ];
 
 export function Nav() {
@@ -42,23 +35,11 @@ export function Nav() {
               {link.label}
             </Link>
           ))}
-
-          <span className="h-4 w-px bg-border" aria-hidden />
-
-          {pageLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-pill border border-border px-3 py-1 text-sm text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
-            >
-              {link.label}
-            </Link>
-          ))}
         </nav>
 
         <div className="hidden lg:block">
           <a
-            href={siteConfig.bookCallUrl}
+            href={bookingLink(siteConfig.auditUrl, "nav")}
             className="inline-flex items-center rounded-button bg-ink px-4 py-2 text-sm font-medium text-canvas transition-colors hover:bg-accent"
           >
             {siteConfig.ctaLabel}
@@ -90,21 +71,8 @@ export function Nav() {
               </Link>
             ))}
 
-            <div className="flex flex-wrap gap-2 border-t border-border pt-4">
-              {pageLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-pill border border-border px-3 py-1 text-sm text-ink-secondary"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-
             <a
-              href={siteConfig.bookCallUrl}
+              href={bookingLink(siteConfig.auditUrl, "nav")}
               className="mt-2 inline-flex w-fit items-center rounded-button bg-ink px-4 py-2 text-sm font-medium text-canvas"
             >
               {siteConfig.ctaLabel}

@@ -1,6 +1,6 @@
-// Direct-answer FAQ content, written for extraction by both readers and
-// AI search/answer engines: each answer is self-contained (40-60 words),
-// leads with the answer, and avoids relying on surrounding page context.
+// What a buyer needs settled before giving a stranger access to their CRM.
+// Each answer stands on its own, because search and answer engines lift them
+// out of the page. Only promise what Joseph has agreed to do.
 
 export interface FaqItem {
   question: string;
@@ -9,33 +9,43 @@ export interface FaqItem {
 
 export const faqItems: FaqItem[] = [
   {
-    question: "What does a GTM engineer actually do?",
+    question: "What does the audit cost?",
     answer:
-      "A GTM engineer designs and builds the operational layer connecting marketing, sales, and the CRM: lead routing, data enrichment, outbound automation, and reporting. The role sits between RevOps strategy and hands-on implementation, building systems rather than one-off automations or point fixes.",
+      "It depends on how many tools and pipelines I have to go through. We agree on the scope in the first call, then you get one fixed price in writing. Work starts only after you've said yes to it.",
   },
   {
-    question: "How is a GTM engineer different from a RevOps hire?",
+    question: "What access do you need to our CRM?",
     answer:
-      "A full-time RevOps hire is a headcount commitment, usually justified once a team has enough process complexity to need one person full-time. A GTM engineer delivers the same system design and build work on a project, audit, or fractional basis, before that headcount is justified.",
+      "Read-only access is enough for the audit. If you hire me to fix something afterwards, we agree on what I can edit before I touch it. You can remove my access at any time.",
   },
   {
-    question: "What is fractional GTM engineering?",
+    question: "What if you break something?",
     answer:
-      "Fractional GTM engineering is ongoing, embedded execution on a part-time basis: routing, enrichment, and automation work gets built and maintained by someone accountable for the system week over week, without the cost or hiring timeline of a full-time employee.",
+      "I can't change anything during an audit, because I only have read access. When I build, I run dummy leads down every path before a real one goes through, and I write down how to switch each new rule off.",
   },
   {
-    question: "What tools does a GTM engineer typically work in?",
+    question: "Is it only you? Do you have the time?",
     answer:
-      "Common tools span the CRM (HubSpot, Salesforce, Attio), enrichment (Clay, Apollo, ZoomInfo, Clearbit), outreach execution (Smartlead, Instantly, Outreach, Salesloft), automation and orchestration (n8n, Make, Zapier, Workato), and analytics (BigQuery, Snowflake, Segment). The tools vary by stack; the systems logic connecting them does not.",
+      "It's only me. You talk to me and I do the work. I'm based in India, so on the first call I'll tell you which hours I have, where they overlap with yours, and the date I can start.",
   },
   {
-    question: "What's the difference between a GTM audit and a fractional engagement?",
+    question: "Can I see results from other clients?",
     answer:
-      "An audit is a fixed-scope teardown of the current stack, funnel, and CRM, delivered as a prioritized fix list ranked by revenue impact. A fractional engagement is ongoing execution of that fix list and the system's continued maintenance, billed on a recurring basis.",
+      "I don't have client case studies on this site yet. I've published a full sample audit of an invented company, so you can judge how I work before you talk to me.",
   },
   {
-    question: "What size company should hire a GTM engineer?",
+    question: "Do I have to hire you for the fixes?",
     answer:
-      "GTM engineering work fits early-stage B2B companies best: typically seed to Series B, with a founder or small GTM team that has outgrown manual processes but has not yet built or hired a dedicated RevOps function. Larger orgs with existing RevOps teams usually need augmentation, not a full rebuild.",
+      "No. The report is yours, and it has enough detail for your own team or another contractor to do the work. If you'd like me to do it, we scope that separately.",
+  },
+  {
+    question: "Is my company the right size for this?",
+    answer:
+      "It fits best when a few reps share inbound leads and nobody looks after the CRM full time. If the founder still does all the selling, you probably need a good first list more than an audit. If you have a RevOps team, I can take one specific piece off their plate.",
+  },
+  {
+    question: "What does a GTM engineer do?",
+    answer:
+      "A GTM engineer builds the systems between marketing, sales and the CRM. That covers lead routing, data enrichment, outbound automation and reporting. I design the rules and build them too.",
   },
 ];

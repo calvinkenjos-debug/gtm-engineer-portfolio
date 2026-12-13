@@ -1,11 +1,11 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { siteConfig } from "@/lib/site-config";
+import { bookingLink } from "@/lib/site-config";
 import { personas, defaultPersona, type PersonaKey } from "@/content/personas";
 import { LeadOrbit } from "@/components/LeadOrbit";
 
 export function Hero({ persona = defaultPersona }: { persona?: PersonaKey }) {
   const copy = personas[persona];
-  const bookUrl = `${siteConfig.bookCallUrl}?utm_source=site&utm_content=${persona}`;
+  const bookUrl = bookingLink(copy.ctaUrl, persona);
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="relative mx-auto max-w-[1200px] px-6 pt-12 lg:pt-10">
@@ -23,10 +23,10 @@ export function Hero({ persona = defaultPersona }: { persona?: PersonaKey }) {
               <ArrowUpRight size={16} weight="bold" aria-hidden />
             </a>
             <a
-              href="#systems"
+              href="#sample"
               className="inline-flex items-center px-1 py-3 text-sm font-medium text-ink underline decoration-border-strong decoration-1 underline-offset-4 transition-colors hover:decoration-accent"
             >
-              See the systems
+              See a sample audit
             </a>
           </div>
         </div>

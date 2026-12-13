@@ -1,9 +1,9 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Problems } from "@/components/Problems";
-import { Services } from "@/components/Services";
-import { Stages } from "@/components/Stages";
-import { Systems } from "@/components/Systems";
+import { SampleAudit } from "@/components/SampleAudit";
+import { AuditOffer } from "@/components/AuditOffer";
+import { OtherWays } from "@/components/OtherWays";
 import { Process } from "@/components/Process";
 import { Faq } from "@/components/Faq";
 import { Cta } from "@/components/Cta";
@@ -17,11 +17,11 @@ export function HomeSections({ persona }: { persona: PersonaKey }) {
       <main>
         <Hero persona={persona} />
         <Problems />
-        <Services />
-        <Stages />
-        <Systems />
+        <SampleAudit />
+        <AuditOffer />
         {/* <Proof /> stays off until src/content/proof.ts holds real, approved engagements. */}
         <Process />
+        <OtherWays />
         <Faq />
         <Cta />
       </main>

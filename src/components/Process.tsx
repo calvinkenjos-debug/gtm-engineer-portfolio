@@ -13,18 +13,7 @@ export function Process() {
           </div>
         </Reveal>
 
-        <div className="relative mt-14 hidden md:block" aria-hidden>
-          <div className="absolute left-0 right-0 top-1.5 h-px bg-border" />
-          <div className="grid grid-cols-4 gap-6">
-            {processSteps.map((step) => (
-              <div key={step.name} className="relative">
-                <span className="absolute left-6 top-0 block h-3 w-3 -translate-y-1/2 rounded-full border-2 border-canvas bg-accent" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-4 grid gap-5 md:mt-2 md:grid-cols-4 md:gap-6">
+        <div className="mt-10 grid gap-5 md:grid-cols-4 md:gap-6">
           {processSteps.map((step, i) => (
             <Reveal key={step.name} delay={i * 0.06}>
               <div className="glass-panel flex h-full flex-col rounded-card p-6">

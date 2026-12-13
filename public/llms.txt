@@ -11,10 +11,13 @@
 - Agencies that inherit a client's messy CRM and need it fixed and handed back documented.
 
 ## Services
-- Audit: a prioritized teardown of an existing GTM stack, funnel and CRM, with a ranked fix list.
-- Consulting: GTM architecture, process design and system reviews before budget or headcount is committed.
-- Freelance execution: hands-on build of routing, enrichment, lifecycle automation and reporting.
-- Fractional GTM engineering: ongoing embedded ownership of the system without a full-time hire.
+- Audit (the main offer): I follow real leads through the CRM with read-only access. The
+  client gets a list of leads that are stuck now, a ranked fix list with evidence, a map
+  of what happens to a lead, a list of what to leave alone, and a walkthrough. The price
+  is fixed in writing after the first call. A full sample on an invented company is at
+  /sample-audit.
+- Consulting: a review of a tool purchase, hire or CRM redesign before the money is spent.
+- Freelance build: routing, enrichment, automation or reporting, handed over documented.
 
 ## Who this is for
 Founders, first GTM hires and lean RevOps teams at seed to Series B B2B SaaS, AI and
@@ -39,5 +42,5 @@ Editorial reviews (fit, trade-offs, native CRM compatibility, data notes, pricin
 /tools/n8n, /tools/smartlead, /tools/heyreach
 
 ## Contact
-- Book an audit: https://cal.com/joseph-calvin-pzdzk2
+- Book an audit: https://cal.com/joseph-calvin-pzdzk2/audit
 - LinkedIn: https://www.linkedin.com/in/kenstoncalvin

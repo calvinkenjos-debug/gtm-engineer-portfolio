@@ -14,7 +14,6 @@ export const metadata: Metadata = {
     "GTM systems engineering for lean B2B teams: enrichment, qualification, routing, human review steps, CRM data integrity and the handoff to sales.",
   keywords: [
     "GTM engineer",
-    "fractional GTM engineering",
     "revenue operations",
     "RevOps consultant",
     "lead routing",
