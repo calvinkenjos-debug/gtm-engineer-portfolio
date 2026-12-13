@@ -7,7 +7,7 @@ const steps = [
   ["Enriched", "Two sources disagreed on headcount, so the record got a flag."],
   ["Qualified", "Great fit, lukewarm intent. Scored separately."],
   ["Routed", "Already a customer, so it goes to the account owner."],
-  ["Held for review", "Owner on leave. A person picks the backup."],
+  ["Held for review", "Its owner left in March. A person picks the new one."],
 ] as const;
 
 export function renderOgCard() {

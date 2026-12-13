@@ -1,7 +1,6 @@
 import { stackLayers } from "@/content/stack";
 import { Reveal } from "@/components/Reveal";
 import { ToolLogo } from "@/components/ToolLogo";
-import { StackOrb } from "@/components/diagrams/StackOrb";
 
 export function Systems() {
   return (
@@ -18,45 +17,29 @@ export function Systems() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-          <div className="flex flex-col gap-8">
-            {stackLayers.map((layer, i) => (
-              <Reveal key={layer.layer} delay={i * 0.04}>
-                <div className="border-b border-border pb-8 last:border-b-0 last:pb-0">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-sm font-medium text-ink">{layer.layer}</h3>
-                    <span className="text-xs text-ink-faint">{layer.role}</span>
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2.5">
-                    {layer.tools.map((tool) => (
-                      <div
-                        key={tool.slug}
-                        className="flex items-center gap-2 rounded-tag border border-border bg-surface py-1.5 pl-1.5 pr-3"
-                      >
-                        <ToolLogo name={tool.name} slug={tool.slug} size={20} />
-                        <span className="text-sm text-ink-secondary">{tool.name}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-6 lg:sticky lg:top-24">
-            <Reveal delay={0.1}>
-              <div className="glass-panel rounded-card p-6">
-                <span className="mono-tag text-ink-faint">One connected stack</span>
-                <div className="mt-6">
-                  <StackOrb />
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
-                  Every layer on the left talks to the others. It isn&apos;t a pile of subscriptions, it&apos;s wired
-                  into a single operating system.
-                </p>
+        <div className="mt-12 border-t border-border">
+          {stackLayers.map((layer) => (
+            <div
+              key={layer.layer}
+              className="grid gap-4 border-b border-border py-6 lg:grid-cols-[1fr_1.6fr] lg:items-center lg:gap-16"
+            >
+              <div>
+                <h3 className="text-base font-medium text-ink">{layer.layer}</h3>
+                <p className="mt-1 text-sm text-ink-secondary">{layer.role}</p>
               </div>
-            </Reveal>
-          </div>
+              <div className="flex flex-wrap gap-2.5">
+                {layer.tools.map((tool) => (
+                  <div
+                    key={tool.slug}
+                    className="flex items-center gap-2 rounded-tag border border-border bg-surface py-1.5 pl-1.5 pr-3"
+                  >
+                    <ToolLogo name={tool.name} slug={tool.slug} size={20} />
+                    <span className="text-sm text-ink-secondary">{tool.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

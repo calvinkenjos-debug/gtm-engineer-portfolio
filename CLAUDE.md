@@ -87,6 +87,12 @@ assets: `src/components/diagrams/WaterfallDiagram.tsx` and
 the page (`var(--color-ink)`, etc.) so they stay in sync with the palette
 automatically.
 
+**Hero orbit** (`src/components/LeadOrbit.tsx`, copy in `personas.ts` under
+`orbit`): the 3D ring is built only at 1024px and up; smaller screens get one
+flat panel. Never put opacity, filter or overflow on an ancestor of the ring, it
+flattens the 3D and pulls the back panels in front of the portrait. Only show
+tools Joseph has actually worked with.
+
 **Icons** are from `@phosphor-icons/react` (`/dist/ssr` import path for
 server components) — this is the only icon library in the project; don't add
 a second one (e.g. lucide-react).
@@ -101,8 +107,8 @@ doesn't carry most smaller GTM tools, so don't switch sources piecemeal.
 `testimonials.ts`). Both are off the home page: `<Proof />` is commented out in
 `page.tsx` and its nav link removed. Turn them back on only after the content
 files hold real, approved engagements; don't just restyle the placeholders. The
-hero carries no performance figures for the same reason: its right panel is a
-labelled synthetic record. Never add a metric without a source.
+hero carries no performance figures for the same reason: the lead travelling
+around the portrait is a labelled synthetic record. Never add a metric without a source.
 
 **SEO/AEO:** `src/app/layout.tsx` injects `@graph` JSON-LD (`ProfessionalService`,
 `Person`, `WebSite`); `src/components/Faq.tsx` injects its own `FAQPage`

@@ -4,22 +4,34 @@
 
 export type PersonaKey = "ops" | "founder" | "agency";
 
-export interface CardStep {
-  state: string;
-  detail: string;
-  /** A person decides here. Rendered with the hand icon instead of a check. */
-  review?: boolean;
+export interface OrbitStep {
+  /** Logo slug from logo-manifest.json. Leave out for the step a person takes. */
+  slug?: string;
+  name: string;
+  line: string;
 }
 
-export interface PersonaCard {
+export interface OrbitOutcome {
+  heading: string;
+  label: string;
+  value: string;
+  detail: string;
+}
+
+/** The synthetic record that travels around the portrait in the hero. */
+export interface PersonaOrbit {
   title: string;
   tag: string;
-  steps: CardStep[];
+  steps: OrbitStep[];
+  before: OrbitOutcome;
+  after: OrbitOutcome;
+  /** Shown in the "after" card until the person has decided. */
+  pending: string;
 }
 
 export interface Persona {
   key: PersonaKey;
-  card: PersonaCard;
+  orbit: PersonaOrbit;
   headline: string;
   body: string;
   ctaLabel: string;
@@ -28,15 +40,20 @@ export interface Persona {
 export const personas: Record<PersonaKey, Persona> = {
   ops: {
     key: "ops",
-    card: {
+    orbit: {
       title: "Lead #4,821: caught before it hit your AE",
       tag: "Synthetic record",
       steps: [
-        { state: "Enriched", detail: "Two data sources filled the blanks. They disagreed on headcount, so the record got a flag." },
-        { state: "Qualified", detail: "Great fit, lukewarm intent. Scored separately, so one score can't hide the other." },
-        { state: "Routed", detail: "The company is already a customer. The lead goes to its account owner, not the next rep in the wheel." },
-        { state: "Held for review", detail: "That owner is on leave. A person picks the backup before anything gets sent.", review: true },
+        { slug: "linkedin", name: "LinkedIn", line: "Filled in your lead form at 9:02." },
+        { slug: "apollo", name: "Apollo", line: "Says 40 staff. The form says 400." },
+        { slug: "hubspot", name: "HubSpot", line: "Already a customer. Dave owns it." },
+        { slug: "n8n", name: "n8n", line: "Dave left in March. Stop here." },
+        { name: "A person", line: "Hands the account to Priya." },
+        { slug: "lemlist", name: "lemlist", line: "Priya's intro goes out at 9:11." },
       ],
+      before: { heading: "Without the rules", label: "Lead owner", value: "Dave", detail: "Left in March." },
+      after: { heading: "With them", label: "Lead owner", value: "Priya", detail: "In today." },
+      pending: "Checking who's here",
     },
     headline: "Your best lead just landed with a rep who quit in March.",
     body: "I fix the enrichment, routing and CRM rules behind that. I build inside the stack you already pay for, and I keep a person in the loop wherever a wrong call would cost you an account.",
@@ -44,15 +61,20 @@ export const personas: Record<PersonaKey, Persona> = {
   },
   founder: {
     key: "founder",
-    card: {
+    orbit: {
       title: "The 11pm list: built before your rep sat down",
       tag: "Synthetic run",
       steps: [
-        { state: "Matched", detail: "Target accounts pulled against your ICP rules. No spreadsheet was opened." },
-        { state: "Enriched", detail: "Contacts found from two sources. Bounces were filtered out before anyone saw them." },
-        { state: "Prioritized", detail: "Warm accounts float to the top. Cold ones wait their turn." },
-        { state: "Held for review", detail: "One big account has two owners. A person decides before a sequence starts.", review: true },
+        { slug: "hubspot", name: "HubSpot", line: "Pulls the accounts that fit at 6am." },
+        { slug: "apollo", name: "Apollo", line: "Finds the contacts. No spreadsheet." },
+        { slug: "linkedin", name: "LinkedIn", line: "One is hiring reps. Top of the list." },
+        { slug: "n8n", name: "n8n", line: "One account, two owners. Stop here." },
+        { name: "A person", line: "Picks the owner. Takes a minute." },
+        { slug: "lemlist", name: "lemlist", line: "The sequence starts at 9:15." },
       ],
+      before: { heading: "Without a system", label: "List built by", value: "Your rep", detail: "At 11pm, by hand." },
+      after: { heading: "With one", label: "List built by", value: "The system", detail: "Before the first coffee." },
+      pending: "Two owners, one account",
     },
     headline: "Your reps are pasting lists at 11pm. There is a system for that.",
     body: "I build the enrichment, routing and CRM rules that take that work off your team. I use the tools you already own, and a person reviews any call that could cost you a deal.",
@@ -60,15 +82,20 @@ export const personas: Record<PersonaKey, Persona> = {
   },
   agency: {
     key: "agency",
-    card: {
+    orbit: {
       title: "Client #7: inherited a mess, handed back documented",
       tag: "Synthetic engagement",
       steps: [
-        { state: "Audited", detail: "Fields, owners and automations mapped. Two workflows were quietly fighting each other." },
-        { state: "Rebuilt", detail: "Duplicate and routing rules rewritten inside the CRM your client already pays for." },
-        { state: "Tested", detail: "Dummy leads went down every path before a real one touched it." },
-        { state: "Handed back", detail: "Documented in plain language, so your client's team can run it without either of us.", review: true },
+        { slug: "hubspot", name: "HubSpot", line: "Two workflows fight over one field." },
+        { slug: "zapier", name: "Zapier", line: "A zap nobody remembers building." },
+        { slug: "apollo", name: "Apollo", line: "Overwrites numbers reps had fixed." },
+        { slug: "n8n", name: "n8n", line: "This merge touches a live deal. Stop." },
+        { name: "A person", line: "Checks with you before touching it." },
+        { slug: "lemlist", name: "lemlist", line: "The test lead makes it all the way." },
       ],
+      before: { heading: "When I get it", label: "Who can explain it", value: "Nobody", detail: "The builder moved on." },
+      after: { heading: "When you get it back", label: "Who can explain it", value: "Your client", detail: "It's written down." },
+      pending: "Still untangling",
     },
     headline: "Your client's CRM is a mess. Hand it to me and keep the client.",
     body: "I work as the quiet subcontractor behind your agency. I take the enrichment, routing and CRM cleanup inside the stack your client already has, and hand it back documented.",

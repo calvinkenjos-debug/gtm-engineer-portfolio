@@ -165,3 +165,67 @@ body {
 .scroll-fade {
   mask-image: linear-gradient(to right, transparent 0, black 24px, black calc(100% - 48px), transparent 100%);
 }
+/* Hero orbit (src/components/LeadOrbit.tsx). Each panel is cut into thin strips
+   placed on a cylinder, so it bends. --orbit-r is the cylinder radius. */
+.orbit-scene {
+  perspective: 1700px;
+  perspective-origin: 50% 40%;
+}
+
+.orbit-3d {
+  transform-style: preserve-3d;
+}
+
+.orbit-tilt {
+  transform: rotateX(-13deg) rotateZ(-2.5deg);
+}
+
+.orbit-spin {
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orbit-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.orbit-back {
+  background: #e4e4e0;
+  transform: rotateY(180deg);
+}
+
+/* Fades the leaf faces only: opacity on an ancestor would flatten the 3D ring
+   and pull the back panels in front of the portrait. */
+.orbit-face {
+  animation: orbit-in 0.7s ease-out backwards;
+}
+
+.orbit-swap {
+  animation: orbit-swap 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes orbit-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes orbit-swap {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spin {
+    transition: none;
+  }
+
+  .orbit-face,
+  .orbit-swap {
+    animation: none;
+  }
+}
