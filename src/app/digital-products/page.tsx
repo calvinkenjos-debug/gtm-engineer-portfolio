@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Sieve } from "@lucasmarkes/hairline/react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { LeakCheck } from "@/components/LeakCheck";
@@ -17,13 +18,25 @@ export default function DigitalProductsPage() {
       <Nav />
       <main>
         <div className="mx-auto max-w-[1000px] px-6 py-14 md:py-20">
-          <h1 className="balance max-w-[20ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-            Find out if your CRM is losing leads.
-          </h1>
-          <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink-secondary">
-            The lead leak check is my first digital product, and it&apos;s free. You run six checks on your own CRM and don&apos;t
-            have to give anyone access.
-          </p>
+          <div className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
+            <div>
+              <h1 className="balance max-w-[20ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
+                Find out if your CRM is losing leads.
+              </h1>
+              <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink-secondary">
+                The lead leak check is my first digital product, and it&apos;s free. You run six checks on your own CRM and don&apos;t
+                have to give anyone access.
+              </p>
+            </div>
+            {/* Wrapped: Hairline's own display rule beats a hidden class on the figure. */}
+            <div className="hidden md:block">
+              <Sieve
+                className="mx-auto w-full max-w-[360px] [--hairline-plate:var(--color-canvas)]"
+                aria-label="Three sieves stacked over an empty pan"
+                play
+              />
+            </div>
+          </div>
           <div className="mt-12">
             <LeakCheck />
           </div>
