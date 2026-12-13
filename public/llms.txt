@@ -37,7 +37,8 @@ a dedicated RevOps function.
 a person decides. Two have video walkthroughs.
 
 ## Digital products
-/digital-products has a free lead leak check: six checks a team can run on its own CRM.
+/digital-products lists them. Available now: /digital-products/lead-leak-check, six free
+checks a team can run on its own CRM.
 
 ## Tool directory
 /tools lists 136 GTM and RevOps tools in 19 categories, sorted by the job each does, with

@@ -1,5 +1,36 @@
-// The one free product on /digital-products. The checks mirror the problems in
-// the sample audit, so a failed check has a worked example to read next.
+// Digital products. Each entry is a row on /digital-products and its own page
+// at /digital-products/<slug> with its own share image. Only list finished ones.
+export interface Product {
+  slug: string;
+  /** What it's called in the list and on the share image. */
+  name: string;
+  /** One sentence for the list: what the reader gets. */
+  summary: string;
+  /** Short facts for the list, e.g. "Checklist" and "Free". */
+  format: string;
+  cost: string;
+  /** Headline, opening paragraph and search description of its own page. */
+  headline: string;
+  intro: string;
+  description: string;
+}
+
+export const products: Product[] = [
+  {
+    slug: "lead-leak-check",
+    name: "The lead leak check",
+    summary: "Six checks to run on your own CRM, to find leads that are stuck, misrouted or duplicated.",
+    format: "Checklist",
+    cost: "Free",
+    headline: "Find out if your CRM is losing leads.",
+    intro: "The lead leak check is free. You run six checks on your own CRM and don't have to give anyone access.",
+    description:
+      "Six checks you can run on your own CRM to find leads that are stuck, misrouted or duplicated. Free, with a worked example for each one.",
+  },
+];
+
+// The checks in the lead leak check mirror the problems in the sample audit, so
+// a failed check has a worked example to read next.
 export interface LeakCheck {
   id: string;
   question: string;

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { toolReviews } from "@/content/tool-reviews";
+import { products } from "@/content/products";
 import { stackLayers } from "@/content/stack";
 
 // Only reviews of tools actually used in the stack are listed. The rest stay
@@ -34,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...products.map((p) => ({
+      url: `${siteConfig.siteUrl}/digital-products/${p.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${siteConfig.siteUrl}/tools`,
       lastModified: new Date(),

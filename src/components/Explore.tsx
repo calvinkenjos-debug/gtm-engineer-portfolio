@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Play } from "@phosphor-icons/react/dist/ssr";
 import { grids } from "@/content/grids";
-import { leakChecks } from "@/content/products";
+import { leakChecks, products } from "@/content/products";
 import { stackLayers } from "@/content/stack";
 import { toolCategories } from "@/content/tools";
 import { ToolLogo } from "@/components/ToolLogo";
@@ -82,7 +82,7 @@ export function Explore() {
                 starts with this one.
               </p>
               <p className="mt-4 rounded-card bg-accent-soft px-4 py-3 text-base font-medium text-ink">{leakChecks[0].question}</p>
-              <Link href="/digital-products" className={`mt-2 ${linkClass}`}>
+              <Link href={`/digital-products/${products[0].slug}`} className={`mt-2 ${linkClass}`}>
                 Run the lead leak check
                 <ArrowRight size={14} weight="bold" aria-hidden />
               </Link>

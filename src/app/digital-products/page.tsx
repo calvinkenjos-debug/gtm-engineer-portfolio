@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Sieve } from "@lucasmarkes/hairline/react";
+import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { Drawer } from "@lucasmarkes/hairline/react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { LeakCheck } from "@/components/LeakCheck";
+import { products } from "@/content/products";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Digital products: the free lead leak check",
+  title: "Digital products",
   description:
-    "Six checks you can run on your own CRM to find leads that are stuck, misrouted or duplicated. Free, with a worked example for each one.",
+    "Tools you can use on your own CRM and lead process without hiring anyone, starting with a free six-point lead leak check.",
   alternates: { canonical: "/digital-products" },
 };
 
@@ -17,45 +19,61 @@ export default function DigitalProductsPage() {
     <>
       <Nav />
       <main>
-        <div className="mx-auto max-w-[1000px] px-6 py-14 md:py-20">
-          <div className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
+        <div className="mx-auto max-w-[1200px] px-6 py-14 md:py-16">
+          <div className="grid items-center gap-10 md:grid-cols-[1.6fr_1fr]">
             <div>
-              <h1 className="balance max-w-[20ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-                Find out if your CRM is losing leads.
+              <h1 className="balance max-w-[18ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
+                Fix a lead problem without hiring me.
               </h1>
-              <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink-secondary">
-                The lead leak check is my first digital product, and it&apos;s free. You run six checks on your own CRM and don&apos;t
-                have to give anyone access.
+              <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
+                Each digital product here deals with one problem, and you can use it on your own. I add a new one when
+                it&apos;s finished.
               </p>
             </div>
             {/* Wrapped: Hairline's own display rule beats a hidden class on the figure. */}
             <div className="hidden md:block">
-              <Sieve
+              <Drawer
                 className="mx-auto w-full max-w-[360px] [--hairline-plate:var(--color-canvas)]"
-                aria-label="Three sieves stacked over an empty pan"
+                aria-label="A cabinet of three drawers"
                 play
               />
             </div>
           </div>
-          <div className="mt-12">
-            <LeakCheck />
-          </div>
 
-          <section className="mt-16 grid gap-4 border-t border-border pt-10 md:grid-cols-[1fr_1.45fr] md:gap-16">
-            <h2 className="text-2xl font-medium tracking-tight text-ink">What comes next</h2>
-            <div>
-              <p className="max-w-[60ch] text-base leading-relaxed text-ink-secondary">
-                Templates and packaged systems will go here as I finish them. Nothing is for sale yet. If there&apos;s one you
-                need, tell me and it&apos;ll help me decide what to build first.
-              </p>
-              <a
-                href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("A template I'd use")}`}
-                className="mt-2 inline-flex py-3 text-sm font-medium text-ink underline decoration-border-strong underline-offset-4 hover:decoration-accent"
-              >
-                Email me what you need
-              </a>
-            </div>
-          </section>
+          <ul className="mt-12 border-t border-border-strong">
+            {products.map((p) => (
+              <li key={p.slug} className="border-b border-border">
+                <Link
+                  href={`/digital-products/${p.slug}`}
+                  className="group grid items-center gap-x-10 gap-y-3 py-7 md:grid-cols-[1.1fr_1.5fr_auto_auto] md:py-9"
+                >
+                  <h2 className="text-2xl font-medium tracking-tight text-ink underline-offset-[6px] group-hover:underline group-hover:decoration-accent group-hover:decoration-2">
+                    {p.name}
+                  </h2>
+                  <p className="max-w-[52ch] text-base leading-relaxed text-ink-secondary">{p.summary}</p>
+                  <p className="text-sm text-ink-secondary">
+                    {p.format}, <span className="font-medium text-accent">{p.cost.toLowerCase()}</span>
+                  </p>
+                  <ArrowRight
+                    size={20}
+                    className="hidden text-ink transition-transform group-hover:translate-x-1 motion-reduce:transform-none md:block"
+                    aria-hidden
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-10 max-w-[60ch] text-base leading-relaxed text-ink-secondary">
+            Is there something you wish was on this list?{" "}
+            <a
+              href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("A digital product I'd use")}`}
+              className="font-medium text-ink underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+            >
+              Email me what you need
+            </a>
+            . It helps me decide what to make next.
+          </p>
         </div>
       </main>
       <Footer />

@@ -26,7 +26,10 @@ Next.js App Router site. Routes: `/` (home, assembled from section components in
 `src/components/`, each a self-contained `<section>`; reorder or remove sections
 in `src/app/page.tsx`), `/tools` (tool directory), `/tools/[slug]` (editorial
 review pages, statically generated with `dynamicParams = false`), `/grid-room`,
-and `/digital-products` (the free lead leak check).
+`/digital-products` (the product list) and `/digital-products/[slug]` (one page per
+product, made to be shared on social). To add a product: add an entry to
+`src/content/products.ts`, then its body and Hairline figure in the maps in
+`src/app/digital-products/[slug]/page.tsx`. List finished products only.
 The Grid Room, Tools and Digital Products pages stay in the main nav and keep a
 preview on the home page (`Explore.tsx`). Don't move or remove them without asking.
 

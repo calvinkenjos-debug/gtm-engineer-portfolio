@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Riffle } from "@lucasmarkes/hairline/react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Cta } from "@/components/Cta";
@@ -42,21 +43,31 @@ export default function ToolsPage() {
       <Nav />
       <main>
         <section className="border-b border-border">
-          <div className="mx-auto max-w-[1200px] px-6 py-14 md:py-16">
-            <h1 className="balance max-w-[22ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-              {total} sales and marketing tools, sorted by the job they do.
-            </h1>
-            <p className="mt-5 max-w-[64ch] text-lg leading-relaxed text-ink-secondary">
-              Open any tool to see where it fits, where it doesn&apos;t, which CRMs it connects to and where to check the
-              price. If you&apos;d rather fix the tools you already have,{" "}
-              <a
-                href={bookingLink(siteConfig.auditUrl, "tools")}
-                className="text-ink underline decoration-border-strong underline-offset-4 hover:decoration-accent"
-              >
-                book an audit
-              </a>
-              .
-            </p>
+          <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 py-14 md:grid-cols-[1.6fr_1fr] md:py-16">
+            <div>
+                <h1 className="balance max-w-[22ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
+                  {total} sales and marketing tools, sorted by the job they do.
+                </h1>
+                <p className="mt-5 max-w-[64ch] text-lg leading-relaxed text-ink-secondary">
+                  Open any tool to see where it fits, where it doesn&apos;t, which CRMs it connects to and where to check the
+                  price. If you&apos;d rather fix the tools you already have,{" "}
+                  <a
+                    href={bookingLink(siteConfig.auditUrl, "tools")}
+                    className="text-ink underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+                  >
+                    book an audit
+                  </a>
+                  .
+                </p>
+            </div>
+            {/* Wrapped: Hairline's own display rule beats a hidden class on the figure. */}
+            <div className="hidden md:block">
+              <Riffle
+                className="mx-auto w-full max-w-[360px] [--hairline-plate:var(--color-canvas)]"
+                aria-label="A tray of index cards. Use the arrow keys to look through them."
+                play
+              />
+            </div>
           </div>
         </section>
 
