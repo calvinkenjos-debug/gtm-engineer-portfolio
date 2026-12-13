@@ -29,6 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${siteConfig.siteUrl}/digital-products`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${siteConfig.siteUrl}/tools`,
       lastModified: new Date(),
       changeFrequency: "monthly",
@@ -40,6 +46,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    // digital-products stays out: it's noindex until it has real content.
   ];
 }

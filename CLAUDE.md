@@ -26,7 +26,9 @@ Next.js App Router site. Routes: `/` (home, assembled from section components in
 `src/components/`, each a self-contained `<section>`; reorder or remove sections
 in `src/app/page.tsx`), `/tools` (tool directory), `/tools/[slug]` (editorial
 review pages, statically generated with `dynamicParams = false`), `/grid-room`,
-and `/digital-products` (noindex stub).
+and `/digital-products` (the free lead leak check).
+The Grid Room, Tools and Digital Products pages stay in the main nav and keep a
+preview on the home page (`Explore.tsx`). Don't move or remove them without asking.
 
 **Positioning** (details in PRODUCT.md): hands-on GTM systems engineering for
 lean B2B teams whose data, routing and revenue workflows are hard to trust or
@@ -54,7 +56,7 @@ import and map over this data rather than hardcoding copy in JSX. When editing
 site copy, edit the content file, not the component.
 
 **Home page order** is an argument, so keep it: hero, problems, sample audit, the
-audit offer, process, other ways to work, FAQ, final call to action. The audit is the
+audit offer, process, previews of the three pages, other ways to work, FAQ, final call to action. The audit is the
 one offer the page sells. No price appears on the site; the FAQ explains how it is set.
 `/sample-audit` renders `src/content/sample-audit.ts`, an invented company whose
 figures must stay labelled as a sample and must add up. Booking links go through

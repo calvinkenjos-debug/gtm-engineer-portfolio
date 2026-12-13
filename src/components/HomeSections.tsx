@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { Problems } from "@/components/Problems";
 import { SampleAudit } from "@/components/SampleAudit";
 import { AuditOffer } from "@/components/AuditOffer";
+import { Explore } from "@/components/Explore";
 import { OtherWays } from "@/components/OtherWays";
 import { Process } from "@/components/Process";
 import { Faq } from "@/components/Faq";
@@ -21,6 +22,7 @@ export function HomeSections({ persona }: { persona: PersonaKey }) {
         <AuditOffer />
         {/* <Proof /> stays off until src/content/proof.ts holds real, approved engagements. */}
         <Process />
+        <Explore />
         <OtherWays />
         <Faq />
         <Cta />

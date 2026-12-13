@@ -1,13 +1,6 @@
-import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { otherServices } from "@/content/services";
-import { stackLayers } from "@/content/stack";
-import { ToolLogo } from "@/components/ToolLogo";
 import { bookingLink } from "@/lib/site-config";
-
-// Two tools per layer keeps the logos to one row. The rest are in /tools.
-const shownTools = stackLayers.flatMap((layer) => layer.tools.slice(0, 2));
-const hiddenCount = stackLayers.reduce((n, layer) => n + layer.tools.length, 0) - shownTools.length;
 
 export function OtherWays() {
   return (
@@ -32,23 +25,6 @@ export function OtherWays() {
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-5 border-t border-border pt-8">
-          <p className="w-full text-sm text-ink-secondary lg:w-auto">Tools I&apos;ve worked in</p>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            {shownTools.map((tool) => (
-              <li key={tool.slug} title={tool.name}>
-                <ToolLogo name={tool.name} slug={tool.slug} size={26} />
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/tools"
-            className="py-2 text-sm text-ink-secondary underline decoration-border-strong underline-offset-4 hover:decoration-accent"
-          >
-            and {hiddenCount} more
-          </Link>
         </div>
       </div>
     </section>

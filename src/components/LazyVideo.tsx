@@ -6,6 +6,7 @@ interface LazyVideoProps {
   src: string;
   poster: string;
   className?: string;
+  label?: string;
 }
 
 /**
@@ -13,7 +14,7 @@ interface LazyVideoProps {
  * into view: the <video> only gets a `src` once IntersectionObserver fires,
  * and preload="none" keeps it from fetching before that.
  */
-export function LazyVideo({ src, poster, className }: LazyVideoProps) {
+export function LazyVideo({ src, poster, className, label }: LazyVideoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
@@ -40,6 +41,7 @@ export function LazyVideo({ src, poster, className }: LazyVideoProps) {
       {inView ? (
         <video
           src={src}
+          aria-label={label}
           poster={poster}
           controls
           preload="none"

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/Reveal";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { Basket } from "@lucasmarkes/hairline/react";
+import { LeakCheck } from "@/components/LeakCheck";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Digital Products",
-  description: "Productized GTM offers, coming soon.",
-  robots: { index: false, follow: true },
+  title: "Digital products: the free lead leak check",
+  description:
+    "Six checks you can run on your own CRM to find leads that are stuck, misrouted or duplicated. Free, with a worked example for each one.",
+  alternates: { canonical: "/digital-products" },
 };
 
 export default function DigitalProductsPage() {
@@ -15,25 +16,34 @@ export default function DigitalProductsPage() {
     <>
       <Nav />
       <main>
-        <section className="flex min-h-[60vh] items-center border-b border-border py-20 md:py-28">
-          <div className="mx-auto max-w-[1200px] px-6">
-            <Reveal>
-              <div className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
-              <div className="glass-panel max-w-[60ch] rounded-card p-8 md:p-10">
-                <span className="mono-tag text-accent">Digital Products</span>
-                <h1 className="mt-3 text-2xl font-medium tracking-tight text-ink md:text-3xl">
-                  Digital products — in the works.
-                </h1>
-                <p className="mt-4 text-base leading-relaxed text-ink-secondary">
-                  This space is reserved for upcoming productized GTM offers — templates,
-                  tools, and packaged systems. Nothing&apos;s live here yet; check back soon.
-                </p>
-              </div>
-              <Basket className="mx-auto w-full max-w-[320px] [--hairline-plate:var(--color-canvas)]" aria-label="Empty basket" play />
-              </div>
-            </Reveal>
+        <div className="mx-auto max-w-[1000px] px-6 py-14 md:py-20">
+          <h1 className="balance max-w-[20ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
+            Find out if your CRM is losing leads.
+          </h1>
+          <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink-secondary">
+            The lead leak check is my first digital product, and it&apos;s free. You run six checks on your own CRM and don&apos;t
+            have to give anyone access.
+          </p>
+          <div className="mt-12">
+            <LeakCheck />
           </div>
-        </section>
+
+          <section className="mt-16 grid gap-4 border-t border-border pt-10 md:grid-cols-[1fr_1.45fr] md:gap-16">
+            <h2 className="text-2xl font-medium tracking-tight text-ink">What comes next</h2>
+            <div>
+              <p className="max-w-[60ch] text-base leading-relaxed text-ink-secondary">
+                Templates and packaged systems will go here as I finish them. Nothing is for sale yet. If there&apos;s one you
+                need, tell me and it&apos;ll help me decide what to build first.
+              </p>
+              <a
+                href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("A template I'd use")}`}
+                className="mt-2 inline-flex py-3 text-sm font-medium text-ink underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+              >
+                Email me what you need
+              </a>
+            </div>
+          </section>
+        </div>
       </main>
       <Footer />
     </>

@@ -12,7 +12,6 @@ const stackSlugs = new Set(stackLayers.flatMap((l) => l.tools.map((t) => t.slug)
 export function ToolDirectory() {
   const [query, setQuery] = useState("");
   const [stackOnly, setStackOnly] = useState(false);
-  const [reviewedOnly, setReviewedOnly] = useState(false);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -22,20 +21,18 @@ export function ToolDirectory() {
         tools: cat.tools.filter(
           (t) =>
             (!stackOnly || stackSlugs.has(t.slug)) &&
-            (!reviewedOnly || reviewBySlug.has(t.slug)) &&
             (!q || `${t.name} ${t.domain} ${t.description} ${cat.name}`.toLowerCase().includes(q)),
         ),
       }))
       .filter((cat) => cat.tools.length > 0);
-  }, [query, stackOnly, reviewedOnly]);
+  }, [query, stackOnly]);
 
   const shown = visible.reduce((n, c) => n + c.tools.length, 0);
-  const filtersOn = stackOnly || reviewedOnly;
+  const filtersOn = stackOnly;
 
   function clearAll() {
     setQuery("");
     setStackOnly(false);
-    setReviewedOnly(false);
   }
 
   return (
@@ -61,20 +58,11 @@ export function ToolDirectory() {
           <label className="flex h-11 cursor-pointer items-center gap-3 text-sm text-ink-secondary">
             <input
               type="checkbox"
-              checked={reviewedOnly}
-              onChange={(e) => setReviewedOnly(e.target.checked)}
-              className="size-4 accent-[var(--color-accent)]"
-            />
-            Only reviewed tools
-          </label>
-          <label className="flex h-11 cursor-pointer items-center gap-3 text-sm text-ink-secondary">
-            <input
-              type="checkbox"
               checked={stackOnly}
               onChange={(e) => setStackOnly(e.target.checked)}
               className="size-4 accent-[var(--color-accent)]"
             />
-            Only tools in my stack
+            Only tools I&apos;ve worked in
           </label>
         </div>
 
@@ -129,7 +117,7 @@ export function ToolDirectory() {
                 ? "The search may match tools outside your filters. Turn the filters off to see them."
                 : query.trim()
                   ? "Try a job instead of a vendor, like enrichment, dialer or routing."
-                  : "Only a few tools have reviews or sit in my stack so far. Turn a filter off to see the full list."}
+                  : "Turn the filter off to see the full list."}
             </p>
             <button
               type="button"
@@ -182,7 +170,7 @@ export function ToolDirectory() {
                             {mine && (
                               <span className="flex items-center gap-1.5 font-mono text-[11px] text-accent">
                                 <span className="size-1.5 rounded-full bg-accent" aria-hidden />
-                                In my stack
+                                Worked in it
                               </span>
                             )}
                             {reviewed ? (

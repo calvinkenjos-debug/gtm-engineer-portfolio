@@ -128,7 +128,7 @@ export default async function ToolReviewPage({ params }: Props) {
               {mine && (
                 <span className="flex items-center gap-1.5 text-accent">
                   <span className="size-1.5 rounded-full bg-accent" aria-hidden />
-                  In my stack
+                  Worked in it
                 </span>
               )}
               <span>Editorial, not sponsored</span>

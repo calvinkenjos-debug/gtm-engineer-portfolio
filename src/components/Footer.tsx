@@ -22,6 +22,9 @@ export function Footer() {
           <Link href="/grid-room" className="hover:text-dark-text">
             Grid Room
           </Link>
+          <Link href="/digital-products" className="hover:text-dark-text">
+            Digital Products
+          </Link>
           <a href={`mailto:${siteConfig.email}`} className="hover:text-dark-text">
             {siteConfig.email}
           </a>

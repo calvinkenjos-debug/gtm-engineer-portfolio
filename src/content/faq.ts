@@ -31,7 +31,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "Can I see results from other clients?",
     answer:
-      "I don't have client case studies on this site yet. I've published a full sample audit of an invented company, so you can judge how I work before you talk to me.",
+      "I don't have client case studies on this site yet. You can read a full sample audit of an invented company, and the Grid Room has two videos of me walking through systems I built.",
   },
   {
     question: "Do I have to hire you for the fixes?",

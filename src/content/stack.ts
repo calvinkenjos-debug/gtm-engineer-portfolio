@@ -26,6 +26,7 @@ export const stackLayers: StackLayer[] = [
       { name: "Clay", slug: "clay" },
       { name: "Apollo", slug: "apollo" },
       { name: "ZoomInfo", slug: "zoominfo" },
+      { name: "Bitscale", slug: "bitscale" },
       { name: "Clearbit", slug: "clearbit" },
       { name: "Hunter", slug: "hunter" },
     ],

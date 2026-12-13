@@ -3,7 +3,7 @@
 //
 // `domain` is what Brandfetch resolves the logo from; `url` overrides the
 // outbound link when the product lives off the root domain. Slugs that also
-// appear in stack.ts get the "in my stack" marker on the page.
+// appear in stack.ts get the "Worked in it" marker on the page.
 
 export interface DirectoryTool {
   name: string;
