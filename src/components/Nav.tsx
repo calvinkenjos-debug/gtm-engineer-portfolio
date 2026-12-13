@@ -34,25 +34,25 @@ export function Nav() {
 
         <nav className="hidden items-center gap-8 lg:flex">
           {sectionLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="text-sm text-ink-secondary transition-colors hover:text-ink"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
 
           <span className="h-4 w-px bg-border" aria-hidden />
 
           {pageLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="rounded-pill border border-border px-3 py-1 text-sm text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -80,26 +80,26 @@ export function Nav() {
         <nav className="border-t border-border bg-canvas px-6 py-4 lg:hidden">
           <div className="flex flex-col gap-4">
             {sectionLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="flex h-10 items-center text-sm text-ink-secondary"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
 
             <div className="flex flex-wrap gap-2 border-t border-border pt-4">
               {pageLinks.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="rounded-pill border border-border px-3 py-1 text-sm text-ink-secondary"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
 

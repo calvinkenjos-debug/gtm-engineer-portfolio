@@ -35,10 +35,12 @@ if (projectToken && host) {
       const link = (e.target as Element | null)?.closest?.("a[href*='cal.com']");
       if (!link) return;
       const section = link.closest("section[id]")?.id ?? (link.closest("header") ? "nav" : "footer");
-      posthog.capture("cta_click", {
-        location: section,
-        label: link.textContent?.trim(),
-      });
+      // The link leaves the page, so send now with a beacon instead of queueing.
+      posthog.capture(
+        "cta_click",
+        { location: section, label: link.textContent?.trim() },
+        { transport: "sendBeacon", send_instantly: true },
+      );
     },
     { capture: true },
   );
