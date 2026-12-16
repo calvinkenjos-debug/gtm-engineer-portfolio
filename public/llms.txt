@@ -11,13 +11,15 @@
 - Agencies that inherit a client's messy CRM and need it fixed and handed back documented.
 
 ## Services
+/services lays out the three in order: audit first, then consulting, then fractional work.
 - Audit (the main offer): I follow real leads through the CRM with read-only access. The
   client gets a list of leads that are stuck now, a ranked fix list with evidence, a map
   of what happens to a lead, a list of what to leave alone, and a walkthrough. The price
   is fixed in writing after the first call. A full sample on an invented company is at
   /sample-audit.
 - Consulting: a review of a tool purchase, hire or CRM redesign before the money is spent.
-- Freelance build: routing, enrichment, automation or reporting, handed over documented.
+- Fractional GTM engineer: part-time work building and running the routing, enrichment,
+  automation and reporting, handed over documented.
 
 ## Who this is for
 Founders, first GTM hires and lean RevOps teams at seed to Series B B2B SaaS, AI and
@@ -43,7 +45,7 @@ three questions that tell a founder whether to hire a GTM engineer, pay for one 
 wait.
 
 ## Pricing and offer terms
-Audit and consulting pricing depends on scope. The fee is agreed in writing after the
+Audit, consulting and fractional pricing depends on scope. The fee is agreed in writing after the
 first call; no public fixed price is listed.
 
 ## Tool directory

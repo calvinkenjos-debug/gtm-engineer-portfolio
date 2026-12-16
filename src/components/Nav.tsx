@@ -14,6 +14,7 @@ const sectionLinks = [
 
 // Pages of their own, set apart from the links that scroll the home page.
 const pageLinks = [
+  { href: "/services", label: "Services" },
   { href: "/grid-room", label: "Grid Room" },
   { href: "/tools", label: "Tools" },
   { href: "/digital-products", label: "Digital Products" },

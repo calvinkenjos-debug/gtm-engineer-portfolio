@@ -150,7 +150,7 @@ export const hireGuideCopy = {
   questionsHeading: "Three questions first",
   verdictsHeading: "What your answers mean",
   closeHeading: "Not sure it's a hire yet?",
-  closeBody: "If your answers said one build would do, I can do that build and hand it over written down.",
+  closeBody: "If your answers said one build would do, I can do it as fractional work and hand it over written down.",
   // The three steps shown under the headline, each linking to its section.
   steps: [
     { href: "#questions", label: "Answer three questions", time: "1 minute" },

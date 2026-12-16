@@ -22,7 +22,7 @@ import { otherServices } from "@/content/services";
 import { bookingLink } from "@/lib/site-config";
 import { Reveal } from "@/components/Reveal";
 
-const build = otherServices.find((s) => s.id === "freelance");
+const build = otherServices.find((s) => s.id === "fractional");
 
 const verdictIcons: Record<HireVerdict["id"], typeof Hourglass> = {
   wait: Hourglass,

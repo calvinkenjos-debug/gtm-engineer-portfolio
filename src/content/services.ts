@@ -48,10 +48,81 @@ export const otherServices: OtherService[] = [
     bookingUrl: `${siteConfig.bookCallUrl}/consulting`,
   },
   {
-    id: "freelance",
-    name: "Freelance build",
-    body: "You know what needs building. I'll set up the routing, enrichment, automation or reporting and hand it over documented.",
-    linkLabel: "Talk about a build",
+    id: "fractional",
+    name: "Fractional GTM engineer",
+    body: "You need systems built and kept running, but not a full-time hire. I work part-time on your routing, enrichment, automation and reporting, and hand it over documented.",
+    linkLabel: "Talk about fractional work",
+    // The Cal.com event is still named "freelancing".
     bookingUrl: `${siteConfig.bookCallUrl}/freelancing`,
   },
 ];
+
+// The /services page. Three offers in the order most teams take them: the audit
+// gets a foot in the door, consulting and fractional work are the larger
+// engagements. No prices on the site.
+export interface ServiceStep {
+  id: string;
+  name: string;
+  tagline: string;
+  forWho: string;
+  includes: readonly string[];
+  terms: string;
+  linkLabel: string;
+  bookingUrl: string;
+  secondary?: { label: string; href: string };
+}
+
+const consulting = otherServices.find((s) => s.id === "consulting")!;
+const fractional = otherServices.find((s) => s.id === "fractional")!;
+
+export const servicesPage = {
+  headline: "Three ways to work with me, in the order most teams take them.",
+  intro:
+    "Most teams start with the audit to find what's losing leads. Some then bring me in to check a plan before they spend on it. Others keep me on part-time to build the fixes and keep them running.",
+  steps: [
+    {
+      id: "audit",
+      name: "Audit",
+      tagline: "Find the rule that's losing your leads.",
+      forWho: "You know leads are slipping through, but not where or why.",
+      includes: auditOffer.deliverables.map((d) => d.name),
+      terms: `${auditOffer.needs} The fee is fixed in writing after the first call.`,
+      linkLabel: "Book an audit",
+      bookingUrl: siteConfig.auditUrl,
+      secondary: { label: "Read a sample audit", href: "/sample-audit" },
+    },
+    {
+      id: "consulting",
+      name: "Consulting",
+      tagline: "A second opinion before you spend the money.",
+      forWho: consulting.body,
+      includes: [
+        "A review of the plan against how your leads actually move today",
+        "What I'd change, cut or do first, written down",
+        "The questions to put to vendors or candidates before you sign",
+        "A call to go through it with whoever makes the decision",
+      ],
+      terms: "Scoped to one decision. The fee is agreed in writing after the first call.",
+      linkLabel: consulting.linkLabel,
+      bookingUrl: consulting.bookingUrl,
+    },
+    {
+      id: "fractional",
+      name: "Fractional GTM engineer",
+      tagline: "The systems built and kept running, without a full-time hire.",
+      forWho:
+        "The audit found more than your team can fix, or there's a system someone has to look after every week.",
+      includes: [
+        "Building the routing, enrichment, qualification and reporting from the fix list",
+        "A person checks any step that could cost you an account",
+        "Running and fixing those systems each month",
+        "Everything written down, so your team can take it over",
+      ],
+      terms: "A set amount of time each month, agreed in writing. It ends when your team is ready to run it.",
+      linkLabel: fractional.linkLabel,
+      bookingUrl: fractional.bookingUrl,
+      secondary: { label: "Not sure you need one? Check first", href: "/digital-products/before-you-hire-a-gtm-engineer" },
+    },
+  ] satisfies ServiceStep[],
+  pricing: "None of these has a public price. Each fee is agreed in writing after the first call, once the scope is clear.",
+};
