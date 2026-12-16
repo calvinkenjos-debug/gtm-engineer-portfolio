@@ -43,12 +43,12 @@ export default function ToolsPage() {
       <Nav />
       <main>
         <section className="border-b border-border">
-          <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 py-14 md:grid-cols-[1.6fr_1fr] md:py-16">
+          <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 py-10 md:grid-cols-[1.6fr_1fr] md:py-12">
             <div>
-                <h1 className="balance max-w-[22ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
+                <h1 className="balance max-w-[26ch] text-3xl font-medium leading-[1.12] tracking-tight text-ink md:text-[2.5rem]">
                   {total} sales and marketing tools, sorted by the job they do.
                 </h1>
-                <p className="mt-5 max-w-[64ch] text-lg leading-relaxed text-ink-secondary">
+                <p className="mt-4 max-w-[64ch] text-base leading-relaxed md:text-lg text-ink-secondary">
                   Open any tool to see where it fits, where it doesn&apos;t, which CRMs it connects to and where to check the
                   price. If you&apos;d rather fix the tools you already have,{" "}
                   <a
@@ -63,7 +63,7 @@ export default function ToolsPage() {
             {/* Wrapped: Hairline's own display rule beats a hidden class on the figure. */}
             <div className="hidden md:block">
               <Riffle
-                className="mx-auto w-full max-w-[360px] [--hairline-plate:var(--color-canvas)]"
+                className="mx-auto w-full max-w-[260px] [--hairline-plate:var(--color-canvas)]"
                 aria-label="A tray of index cards. Use the arrow keys to look through them."
                 play
               />

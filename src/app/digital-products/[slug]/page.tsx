@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
-import { Loupe, Sieve, type HairlineProps } from "@lucasmarkes/hairline/react";
+import { HairlineFigure } from "@/components/HairlineFigure";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { LeakCheck } from "@/components/LeakCheck";
@@ -16,9 +16,10 @@ const bodies: Record<string, ComponentType> = {
   "lead-leak-check": LeakCheck,
   "before-you-hire-a-gtm-engineer": HireGuide,
 };
-const figures: Record<string, { Figure: ComponentType<HairlineProps>; label: string }> = {
-  "lead-leak-check": { Figure: Sieve, label: "Three sieves stacked over an empty pan" },
-  "before-you-hire-a-gtm-engineer": { Figure: Loupe, label: "A stand loupe over a ruled sheet" },
+// Custom figures made with hairline-create; sources live in public/hairline.
+const figures: Record<string, { name: string; label: string }> = {
+  "lead-leak-check": { name: "pipe", label: "A run of pipe with six joints, one of them open and dripping" },
+  "before-you-hire-a-gtm-engineer": { name: "switches", label: "A control box with three toggle switches, one for each question" },
 };
 
 type Props = { params: Promise<{ slug: string }> };
@@ -56,7 +57,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <Nav />
       <main>
-        <div className="mx-auto max-w-[1000px] px-6 pb-14 pt-6 md:pb-20 md:pt-8">
+        <div className="mx-auto max-w-[1200px] px-6 pb-14 pt-4 md:pb-20 md:pt-6">
           <Link
             href="/digital-products"
             className="inline-flex items-center gap-2 py-3 text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
@@ -64,25 +65,26 @@ export default async function ProductPage({ params }: Props) {
             <ArrowLeft size={14} weight="bold" aria-hidden />
             All digital products
           </Link>
-          <div className="mt-6 grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
+          <div className="mt-4 grid items-center gap-10 md:grid-cols-[1.6fr_1fr]">
             <div>
-              <h1 className="balance max-w-[20ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
+              <h1 className="balance max-w-[26ch] text-3xl font-medium leading-[1.12] tracking-tight text-ink md:text-[2.5rem]">
                 {product.headline}
               </h1>
-              <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink-secondary">{product.intro}</p>
+              <p className="mt-4 max-w-[62ch] text-base leading-relaxed md:text-lg text-ink-secondary">{product.intro}</p>
             </div>
             {figure && (
               // Wrapped: Hairline's own display rule beats a hidden class on the figure.
               <div className="hidden md:block">
-                <figure.Figure
-                  className="mx-auto w-full max-w-[360px] [--hairline-plate:var(--color-canvas)]"
-                  aria-label={figure.label}
+                <HairlineFigure
+                  name={figure.name}
+                  label={figure.label}
+                  className="mx-auto w-full max-w-[260px] [--hairline-plate:var(--color-canvas)]"
                   play
                 />
               </div>
             )}
           </div>
-          <div className="mt-12">
+          <div className="mt-10">
             <Body />
           </div>
         </div>

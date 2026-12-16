@@ -38,12 +38,12 @@ export default function GridRoomPage() {
     <>
       <Nav />
       <main>
-        <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr] md:py-20">
+        <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 py-10 md:grid-cols-[1.6fr_1fr] md:py-12">
           <div>
-            <h1 className="balance max-w-[18ch] text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
+            <h1 className="balance max-w-[26ch] text-3xl font-medium leading-[1.12] tracking-tight text-ink md:text-[2.5rem]">
               The Grid Room: six lead systems, opened up.
             </h1>
-            <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-ink-secondary">
+            <p className="mt-4 max-w-[58ch] text-base leading-relaxed md:text-lg text-ink-secondary">
               I design these in Bitscale, a spreadsheet that can look things up and make decisions. For each one you can see
               what it does, its main columns and where a person has to decide.
             </p>
@@ -51,7 +51,7 @@ export default function GridRoomPage() {
           {/* Wrapped: Hairline's own display rule beats a hidden class on the figure. */}
           <div className="hidden md:block">
             <Hub
-              className="mx-auto w-full max-w-[360px] [--hairline-plate:var(--color-canvas)]"
+              className="mx-auto w-full max-w-[260px] [--hairline-plate:var(--color-canvas)]"
               aria-label="One shared foundation feeding the other grids"
               play
             />
@@ -94,7 +94,7 @@ export default function GridRoomPage() {
                 <p className="mt-2 text-sm text-ink-secondary">
                   {g.gridNumber}. {g.stage}.
                 </p>
-                <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-ink">{g.purpose}</p>
+                <p className="mt-4 max-w-[52ch] text-base leading-relaxed md:text-lg text-ink">{g.purpose}</p>
                 <ol className="mt-5 max-w-[58ch] list-decimal space-y-2 pl-5 text-base leading-relaxed text-ink-secondary marker:text-ink-faint">
                   {g.steps.map((s) => (
                     <li key={s} className="pl-1">

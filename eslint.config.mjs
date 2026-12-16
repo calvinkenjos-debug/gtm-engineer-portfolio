@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Hairline kernel is vendored unchanged from the hairline-create skill.
+    "public/hairline/kernel.js",
   ]),
 ]);
 
