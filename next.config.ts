@@ -1,14 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // /?p=founder serves the static /p/founder page. No client-side swap, so there
-  // is no headline flicker, and "/" without a param stays the indexed default.
+  // Persona query links serve static, noindex variants of the same canonical
+  // homepage. No client-side swap means no headline flicker.
   async rewrites() {
     return {
       beforeFiles: [
         {
           source: "/",
-          has: [{ type: "query", key: "p", value: "(?<persona>founder|agency)" }],
+          has: [{ type: "query", key: "p", value: "(?<persona>ops|founder|agency)" }],
           destination: "/p/:persona",
         },
       ],
