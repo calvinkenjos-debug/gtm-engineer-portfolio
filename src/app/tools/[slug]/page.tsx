@@ -10,6 +10,7 @@ import { findTool, directoryMeta } from "@/content/tools";
 import { toolReviews, reviewBySlug, type CrmName, type CrmCompat } from "@/content/tool-reviews";
 import { stackLayers } from "@/content/stack";
 import { siteConfig } from "@/lib/site-config";
+import { createPageMetadata } from "@/lib/page-metadata";
 
 export const dynamicParams = false;
 
@@ -29,11 +30,11 @@ function load(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = load((await params).slug);
   if (!data) return {};
-  return {
+  return createPageMetadata({
     title: `${data.tool.name} review`,
     description: data.review.verdict,
-    alternates: { canonical: `/tools/${data.tool.slug}` },
-  };
+    path: `/tools/${data.tool.slug}`,
+  });
 }
 
 const stackSlugs = new Set(stackLayers.flatMap((l) => l.tools.map((t) => t.slug)));

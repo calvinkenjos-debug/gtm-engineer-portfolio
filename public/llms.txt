@@ -38,7 +38,13 @@ a person decides. Two have video walkthroughs.
 
 ## Digital products
 /digital-products lists them. Available now: /digital-products/lead-leak-check, six free
-checks a team can run on its own CRM.
+checks a team can run on its own CRM; and /digital-products/before-you-hire-a-gtm-engineer,
+three questions that tell a founder whether to hire a GTM engineer, pay for one build or
+wait, plus a free printable interview scorecard.
+
+## Pricing and offer terms
+Audit and consulting pricing depends on scope. The fee is agreed in writing after the
+first call; no public fixed price is listed.
 
 ## Tool directory
 /tools lists 136 GTM and RevOps tools in 19 categories, sorted by the job each does, with

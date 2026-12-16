@@ -22,6 +22,10 @@ This project uses the [`geist`](https://www.npmjs.com/package/geist) npm package
 
 See [CLAUDE.md](./CLAUDE.md) for architecture notes, and `src/lib/site-config.ts` for placeholder values (name, email, booking link) that need to be filled in before launch.
 
+## Page metadata automation
+
+Install the local post-commit hook once with `./scripts/install-page-metadata-hook.sh` from this repository. Commits that change routes, site content, or the site URL launch a BB review using [the metadata maintenance skill](./.agents/skills/page-metadata-maintenance/SKILL.md). The review may edit metadata in the working tree, but it never stages, commits, pushes, or deploys; review and commit those edits separately. Because this runs after a local commit, it does not run on push. Re-run the installer after cloning the repository or switching to a new BB environment.
+
 ## PostHog
 
 Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` to the project token from PostHog. The example uses the US host; change it to `https://eu.i.posthog.com` if your PostHog project is in the EU. Set the same variables in your hosting provider to enable analytics in production.

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Riffle } from "@lucasmarkes/hairline/react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -6,6 +5,7 @@ import { Cta } from "@/components/Cta";
 import { ToolDirectory } from "@/components/ToolDirectory";
 import { toolCategories, directoryMeta } from "@/content/tools";
 import { bookingLink, siteConfig } from "@/lib/site-config";
+import { createPageMetadata } from "@/lib/page-metadata";
 
 const total = toolCategories.reduce((n, c) => n + c.tools.length, 0);
 const lastReviewed = new Intl.DateTimeFormat("en-GB", {
@@ -15,11 +15,11 @@ const lastReviewed = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 }).format(new Date(directoryMeta.lastReviewed));
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "GTM Tool Directory",
   description: `${total} GTM and RevOps tools across ${toolCategories.length} categories, sorted by the job each one does, with editorial reviews covering fit, trade-offs, CRM compatibility and pricing.`,
-  alternates: { canonical: "/tools" },
-};
+  path: "/tools",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

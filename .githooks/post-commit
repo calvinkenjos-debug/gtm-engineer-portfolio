@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+commit="${1:-HEAD}"
+if ! git rev-parse --verify --quiet "${commit}^{commit}" >/dev/null; then
+  echo "[page-metadata] Cannot resolve commit '$commit'; skipping." >&2
+  exit 0
+fi
+
+changed_files="$(git diff-tree --root --no-commit-id --name-only -r --first-parent "$commit")"
+should_review=false
+while IFS= read -r path; do
+  case "$path" in
+    src/app/*|src/content/*|src/lib/site-config.ts|src/lib/page-metadata.ts|public/llms.txt)
+      should_review=true
+      break
+      ;;
+  esac
+done <<< "$changed_files"
+
+if [[ "$should_review" != true ]]; then
+  exit 0
+fi
+
+project_id="$(git config --local --get bb.pageMetadata.projectId || true)"
+environment_id="$(git config --local --get bb.pageMetadata.environmentId || true)"
+if ! command -v bb >/dev/null 2>&1 || [[ -z "$project_id" || -z "$environment_id" ]]; then
+  echo "[page-metadata] Website changes detected, but BB is not configured. Run scripts/install-page-metadata-hook.sh." >&2
+  exit 0
+fi
+
+commit_sha="$(git rev-parse "$commit")"
+commit_id="$(git rev-parse --short "$commit")"
+prompt="Review commit $commit_sha in this repository for page-specific metadata that needs to change. Follow .agents/skills/page-metadata-maintenance/SKILL.md. Inspect only the commit's changes plus necessary route/config context, preserve unrelated uncommitted work, and apply required metadata fixes. Do not stage, commit, push, or deploy. Verify as instructed and report what changed."
+
+if [[ "${PAGE_METADATA_HOOK_DRY_RUN:-0}" == "1" ]]; then
+  printf '[page-metadata] Dry run: would launch review for %s in project %s, environment %s.\n' \
+    "$commit_id" "$project_id" "$environment_id"
+  exit 0
+fi
+
+if result="$(bb thread spawn \
+  --project "$project_id" \
+  --environment "$environment_id" \
+  --permission-mode accept-edits \
+  --title "Review page metadata ($commit_id)" \
+  --prompt "$prompt" \
+  --json 2>&1)"; then
+  thread_id="$(printf '%s' "$result" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).id ?? "")}catch{}})')"
+  if [[ -n "$thread_id" ]]; then
+    echo "[page-metadata] Started metadata review in BB thread $thread_id."
+  else
+    printf '[page-metadata] Review launched; BB response: %s\n' "$result"
+  fi
+else
+  printf '[page-metadata] Could not launch the review; the commit succeeded. BB response: %s\n' "$result" >&2
+fi
+
+exit 0

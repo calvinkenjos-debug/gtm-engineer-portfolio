@@ -13,37 +13,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteConfig.siteUrl,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${siteConfig.siteUrl}/sample-audit`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${siteConfig.siteUrl}/grid-room`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${siteConfig.siteUrl}/digital-products`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     ...products.map((p) => ({
       url: `${siteConfig.siteUrl}/digital-products/${p.slug}`,
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     {
       url: `${siteConfig.siteUrl}/tools`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     },

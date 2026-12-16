@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Drawer } from "@lucasmarkes/hairline/react";
@@ -6,13 +5,14 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { products } from "@/content/products";
 import { siteConfig } from "@/lib/site-config";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Digital products",
   description:
     "Tools you can use on your own CRM and lead process without hiring anyone, starting with a free six-point lead leak check.",
-  alternates: { canonical: "/digital-products" },
-};
+  path: "/digital-products",
+});
 
 export default function DigitalProductsPage() {
   return (

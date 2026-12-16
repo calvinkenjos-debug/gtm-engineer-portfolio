@@ -1,0 +1,23 @@
+{
+  "skill_name": "page-metadata-maintenance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I added a public /case-studies/atlas page with its own audience and story. Make sure the route has accurate canonical, Open Graph, and Twitter metadata using the shared helper.",
+      "expected_output": "Adds or updates route-specific metadata derived from the page content, without inheriting homepage social metadata.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I changed the audit offer copy and audience on the homepage. Review the committed content and update metadata only if the existing title or description no longer matches.",
+      "expected_output": "Traces the content to the homepage, changes only metadata that is now inaccurate, and does not invent a fixed price.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I updated the copy on one digital product page. Keep its custom social image and check that its canonical, Open Graph, and Twitter metadata still describe that product.",
+      "expected_output": "Preserves the product-specific OG/Twitter image configuration and corrects only metadata that no longer matches the page.",
+      "files": []
+    }
+  ]
+}

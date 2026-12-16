@@ -3,18 +3,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
-import { Sieve, type HairlineProps } from "@lucasmarkes/hairline/react";
+import { Loupe, Sieve, type HairlineProps } from "@lucasmarkes/hairline/react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { LeakCheck } from "@/components/LeakCheck";
+import { HireGuide } from "@/components/HireGuide";
 import { products } from "@/content/products";
+import { createPageMetadata } from "@/lib/page-metadata";
 
 // What each product page shows under its heading, and the figure beside it.
 const bodies: Record<string, ComponentType> = {
   "lead-leak-check": LeakCheck,
+  "before-you-hire-a-gtm-engineer": HireGuide,
 };
 const figures: Record<string, { Figure: ComponentType<HairlineProps>; label: string }> = {
   "lead-leak-check": { Figure: Sieve, label: "Three sieves stacked over an empty pan" },
+  "before-you-hire-a-gtm-engineer": { Figure: Loupe, label: "A stand loupe over a ruled sheet" },
 };
 
 type Props = { params: Promise<{ slug: string }> };
@@ -30,13 +34,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = products.find((p) => p.slug === slug);
   if (!product) return {};
   const url = `/digital-products/${slug}`;
-  return {
+  return createPageMetadata({
     title: product.name,
     description: product.description,
-    alternates: { canonical: url },
-    openGraph: { type: "website", url, title: product.headline, description: product.description },
-    twitter: { card: "summary_large_image", title: product.headline, description: product.description },
-  };
+    path: url,
+    socialTitle: product.headline,
+    openGraphImage: `${url}/opengraph-image`,
+    twitterImage: `${url}/twitter-image`,
+    imageAlt: "The name and summary of a digital product by Joseph Kenston Calvin",
+  });
 }
 
 export default async function ProductPage({ params }: Props) {

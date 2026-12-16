@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { sampleAudit } from "@/content/sample-audit";
 import { bookingLink, siteConfig } from "@/lib/site-config";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Sample CRM and lead routing audit",
   description:
     "A full sample audit of an invented software company: six CRM and lead routing problems in order of urgency, the evidence for each, the fix, and what to leave alone.",
-  alternates: { canonical: "/sample-audit" },
-};
+  path: "/sample-audit",
+});
 
 const h2 = "text-2xl font-medium tracking-tight text-ink md:text-3xl";
 

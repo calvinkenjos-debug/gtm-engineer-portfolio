@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { HandPalm, Play } from "@phosphor-icons/react/dist/ssr";
 import { Hub } from "@lucasmarkes/hairline/react";
 import { grids } from "@/content/grids";
@@ -6,13 +5,14 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Cta } from "@/components/Cta";
 import { LazyVideo } from "@/components/LazyVideo";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "The Grid Room",
-  alternates: { canonical: "/grid-room" },
   description:
     "Six GTM systems designed in Bitscale, from a clean account record to enterprise governance. See the steps, the columns and where a person decides, with two video walkthroughs.",
-};
+  path: "/grid-room",
+});
 
 // Drawn as a spreadsheet because that is what a grid is: these are its columns.
 function ColumnSheet({ name, columns }: { name: string; columns: string[] }) {
