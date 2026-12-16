@@ -16,7 +16,11 @@ if (projectToken && host) {
   posthog.init(projectToken, {
     api_host: host,
     defaults: "2026-08-30",
-    // No cookies or local storage, so no consent banner is needed for analytics.
+    capture_pageview: "history_change",
+    capture_pageleave: true,
+    capture_performance: { web_vitals: true },
+    person_profiles: "never",
+    // Cookieless tracking requires this project setting to be enabled.
     cookieless_mode: "always",
     // Stamp the persona on every event instead of relying on stored properties.
     before_send: (event) => {
@@ -43,5 +47,11 @@ if (projectToken && host) {
       );
     },
     { capture: true },
+  );
+} else if (process.env.NODE_ENV === "development") {
+  // Warn instead of throwing: an error here stops hydration, and every page
+  // stays at the template's opacity 0, so local dev shows blank pages.
+  console.warn(
+    "[analytics] PostHog is off: set NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN and NEXT_PUBLIC_POSTHOG_HOST in .env.local to send events from local dev.",
   );
 }
