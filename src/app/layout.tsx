@@ -42,6 +42,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: "kxCucnZKYUYP8J5y6yzTwgtITEIST3I9dXr_tbcxh-E",
+  },
 };
 
 function StructuredData() {
