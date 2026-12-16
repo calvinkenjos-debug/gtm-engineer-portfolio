@@ -117,6 +117,8 @@ export default function GridRoomPage() {
                     src={`/videos/${g.video.slug}.mp4`}
                     poster={`/videos/${g.video.slug}.jpg`}
                     label={`Walkthrough of ${g.name}, ${g.video.length}`}
+                    length={g.video.length}
+                    playOnHash={g.id}
                   />
                 )}
                 <ColumnSheet name={g.gridNumber} columns={g.columns} />
