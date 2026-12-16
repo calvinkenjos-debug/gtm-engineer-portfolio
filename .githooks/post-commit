@@ -34,7 +34,7 @@ fi
 
 commit_sha="$(git rev-parse "$commit")"
 commit_id="$(git rev-parse --short "$commit")"
-prompt="Review commit $commit_sha in this repository for page-specific metadata that needs to change. Follow .agents/skills/page-metadata-maintenance/SKILL.md. Inspect only the commit's changes plus necessary route/config context, preserve unrelated uncommitted work, and apply required metadata fixes. Do not stage, commit, push, or deploy. Verify as instructed and report what changed."
+prompt="The repository root is $repo_root. Change to that directory before running git commands or reading repository files. Read $repo_root/.agents/skills/page-metadata-maintenance/SKILL.md, then review commit $commit_sha for page-specific metadata that needs to change. Inspect only the commit's changes plus necessary route/config context, preserve unrelated uncommitted work, and apply required metadata fixes. Do not stage, commit, push, or deploy. Verify as instructed and report what changed."
 
 if [[ "${PAGE_METADATA_HOOK_DRY_RUN:-0}" == "1" ]]; then
   printf '[page-metadata] Dry run: would launch review for %s in project %s, environment %s.\n' \
